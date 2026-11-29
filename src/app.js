@@ -91,7 +91,7 @@ function drawMine(){
     h("div", {class: "mn mn-pr"}, h("b", null, pct + "%"), h("span", null, n + " / " + L.length + " " + T.lessons), h("small", {class: "ko"}, "내 진도"), h("div", {class: "mbar"}, h("i", {style: "width:" + bar + "%"}))),
     h("div", {class: "mn mn-td"}, h("b", null, String(td.l)), h("span", null, "ບົດມື້ນີ້" + (td.q ? " · ທົດສອບ " + td.q : "")), h("small", {class: "ko"}, "오늘 공부")),
     nx ? h("button", {class: "mn mn-nx", type: "button", onclick: () => { go(nx[0]); scrollTo({top: 0, behavior: "smooth"}); }}, h("small", null, "ບົດໃໝ່ຕໍ່ໄປ ", h("span", {class: "ko"}, "다음 새 묶음")), h("span", {class: "ko"}, nx[1]), h("i", {"aria-hidden": "true"}, "→"), elePic("think", "nxele")) : null,
-    nbRows().length ? h("button", {class: "mn mn-wb", type: "button", onclick: wbReview}, h("small", null, "ທວນຄຳທີ່ຜິດ ແລະ ☆ ", h("span", {class: "ko"}, "오답·별표 복습")), h("span", null, nbRows().length + " " + T.wordsShort), h("i", {"aria-hidden": "true"}, "→")) : null].filter(Boolean));   // next lesson before mistakes: on a PC the 4 cards share one row, mistakes get their own row below
+    null].filter(Boolean));   // v3.27 RYU 2026-11-29: no 오답·별표 복습 (a quiz ends as a quiz; ☆ is only a mark)
 }
 /* a thin bar under each sub tab: how many of its lessons were opened (v2.67) */
 function subProg(rows){ const L = rows.filter(r => r[3] !== "info"); if (!L.length) return null; const n = L.filter(r => (S.seen || {})[r[0]]).length; if (!n) return null;
@@ -316,7 +316,7 @@ function makeQuiz(b){
    "ທວນຂໍ້ທີ່ຜິດ 오답 복습" asks them again in one quiz; a right answer there takes the question out of the list. */
 /* the saved data rules: the shared part src/core/wbook.js (2026-11-28) */
 const wbKey = WB.key;
-function wbAdd(qz){ WB.add(S, qz); }
+function wbAdd(qz){}   // v3.27 RYU 2026-11-29: wrong answers are no longer collected (saved ones stay, unused)
 function wbDrop(q){ WB.drop(S, q); }
 /* ☆ 단어 담기 and the 오답 노트 list, as PhasaLAO (RYU 2026-11-28, v2.99): a ☆ on each word card keeps the word (S.star: key -> [ko, reading, lo, lesson]);
    the review shows one list of the wrong words and the ☆ words, each with a ✕ to take it out. Review quiz = the wrong questions + a meaning question per ☆ word;
@@ -382,7 +382,6 @@ function quizEnd(){
     wrong.length ? h("div", {class: "qwrong"}, h("h3", null, "ຂໍ້ທີ່ຄວນເບິ່ງອີກ ", h("span", {class: "ko"}, "다시 볼 문제")),
       wrong.map(q => h("div", {class: "qw"}, h("span", {class: q.toLo ? "ko" : ""}, qText(q)), h("b", {class: q.toLo ? "" : "ko"}, q.a)))) : null,
     h("div", {class: "rowbtns", style: "justify-content:center"},
-      !quiz.review && nbRows().length ? h("button", {class: "btn", type: "button", onclick: wbReview}, "ທວນຄຳທີ່ຜິດ ແລະ ☆ ", h("span", {class: "ko"}, "오답·별표 복습"), " · " + nbRows().length) : null,
       wrong.length && wrong.length < N ? h("button", {class: "btn primary", type: "button", onclick: () => { stopPlay(); quiz = {code: quiz.code, review: quiz.review, again: 1, qs: wrong.map(q => Object.assign({}, q, {picked: null})), at: 0, right: 0}; render(); }}, "ສະເພາະຂໍ້ທີ່ຜິດ ", h("span", {class: "ko"}, "틀린 것만")) : null,
       h("button", {class: "btn" + (wrong.length && wrong.length < N ? "" : " primary"), type: "button", onclick: () => { stopPlay(); quiz = null; render(); }}, T.again))];
 }
