@@ -84,13 +84,13 @@ function pass(withCta){
   <div class="passhead"><span class="ph"><img src="img/ele/main.webp" alt=""></span><div><div class="pt">PHASAKAO PASS</div><div class="pn">${esc(x.pass)}<small>${KO.pass}</small></div></div><div class="pid">LAO · 한국어<br>${new Date().getFullYear()}</div></div>
   <div class="scarf"></div>
   <div class="passbody">
-   <div class="row"><div class="lab">${esc(x.rep)}<small>${KO.rep}</small></div>${seg("rep", [1,2,3,4,5].map(n => [n, n + "×"]), rep())}</div>
+   <div class="row"><div class="lab">${esc(x.rep)}<small>${KO.rep}</small></div>${seg("rep", [1,2,3,4,5,0].map(n => [n, n ? n + "×" : "∞"]), rep())}</div>
    <div class="row full"><div class="rate"><div class="lab">${esc(x.spd)}<small>${KO.spd}</small></div><div class="rtrack"><input type="range" min="0.7" max="2" step="0.1" value="${rate()}" data-rate aria-label="${esc(x.spd)}"><div class="ticks" aria-hidden="true">${[0.7, 1, 1.5, 2].map(v => `<span style="left:${((v - 0.7) / 1.3 * 100).toFixed(2)}%">${v.toFixed(1)}</span>`).join("")}</div></div><output>×${(+rate()).toFixed(1)}</output></div></div>
    <div class="row full">${window.AVOL && AVOL.row ? AVOL.row(x.vol) : ""}</div>
    <div class="row"><div class="lab">${esc(x.voice)}<small>${KO.voice} · ${esc(x.voiceN)}</small></div><button type="button" class="sw${voice() ? " on" : ""}" data-voice role="switch" aria-checked="${voice()}" aria-label="${esc(x.voice)}"></button></div>
    <div class="row"><div class="lab">${esc(x.theme)}<small>${KO.theme}</small></div>${seg("theme", [["auto", x.th[0]], ["light", x.th[1]], ["dark", x.th[2]]], theme(), "txt")}</div>
    <div class="row"><div class="lab">${esc(x.fz)}<small>${KO.fz}</small></div>${seg("fz", [[0.9, "A−"], [1, "A"], [1.15, "A+"], [1.3, "A++"]], fz())}</div>
-   <div class="sample"><button type="button" class="play" data-act="sample" aria-label="${esc(x.listen)}">${playing ? ICON.stop : ICON.play}</button><div><div class="s1">${SAMPLE_KO}</div><div class="s2">${esc(SAMPLE_LO)}</div></div><div class="s3">${rep()}× · ×${(+rate()).toFixed(1)}<br>${esc(x.listen)}</div></div>
+   <div class="sample"><button type="button" class="play" data-act="sample" aria-label="${esc(x.listen)}">${playing ? ICON.stop : ICON.play}</button><div><div class="s1">${SAMPLE_KO}</div><div class="s2">${esc(SAMPLE_LO)}</div></div><div class="s3">${+rep() ? rep() + "×" : "∞"} · ×${(+rate()).toFixed(1)}<br>${esc(x.listen)}</div></div>
   </div>
   ${withCta ? `<div class="passcta">${cta()}</div>` : ""}
   <div class="passfoot">${esc(x.s1n)}</div>
@@ -202,11 +202,11 @@ function stopSample(){ RUN++; if (playing){ playing = false; try { PK.quiet(); }
 async function sample(){
   if (playing){ stopSample(); render(); return; }
   const me = ++RUN, on = () => playing && RUN === me;
-  playing = true; render(); const n = +rep() || 1;
+  playing = true; render(); const n = +rep() || Infinity;   /* RYU 2026-11-30: 0 = ∞, until stopped */
   for (let i = 0; i < n && on(); i++){
     await PK.speak(SAMPLE_KO, false);
     if (i === 0 && voice() && on()) await PK.speak(SAMPLE_LO, true);
-    if (on()) await new Promise(r => setTimeout(r, 350));
+    if (on()) await new Promise(r => setTimeout(r, 175));   // pause halved (RYU 2026-11-30)
   }
   if (RUN === me){ playing = false; render(); }
 }
