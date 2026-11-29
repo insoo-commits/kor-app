@@ -385,7 +385,7 @@ function quizEnd(){
       wrong.length && wrong.length < N ? h("button", {class: "btn primary", type: "button", onclick: () => { stopPlay(); quiz = {code: quiz.code, review: quiz.review, again: 1, qs: wrong.map(q => Object.assign({}, q, {picked: null})), at: 0, right: 0}; render(); }}, "ສະເພາະຂໍ້ທີ່ຜິດ ", h("span", {class: "ko"}, "틀린 것만")) : null,
       h("button", {class: "btn" + (wrong.length && wrong.length < N ? "" : " primary"), type: "button", onclick: () => { stopPlay(); quiz = null; render(); }}, T.again))];
 }
-function renderQuiz(b){ const r = quizBody(b); return quiz && quiz.review ? [wbBook(), quiz.at < quiz.qs.length ? revHead() : null].concat(r) : r; }   // 오답 노트 list above the review (v2.99)
+function renderQuiz(b){ const r = quizBody(b); return (quiz && quiz.review ? [wbBook(), quiz.at < quiz.qs.length ? revHead() : null].concat(r) : [].concat(r)).concat([pnRow(b.code)]); }   // prev / next lesson under the quiz too (RYU 2026-11-29)   // 오답 노트 list above the review (v2.99)
 function quizBody(b){
   if (!quiz || quiz.code !== b.code) quiz = makeQuiz(b);
   if (!quiz.qs.length) return [h("p", {class: "empty"}, T.noQuiz)];
