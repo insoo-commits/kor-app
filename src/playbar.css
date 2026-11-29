@@ -1,0 +1,22 @@
+/* PhasaKAO v3.29 (RYU 2026-11-29, A안 = JeyCampus v1.31 layout.css part 4): on PC and pad the play tools sit in one row
+   (tabs · play lesson · play all · … · times · speed · ⌨ · meaning voice); the key list is behind the ⌨ button (? opens it too) */
+.kbbtn{display:none}
+@media (min-width:761px){
+  #app .controls{flex-wrap:wrap;justify-content:flex-start;column-gap:8px;row-gap:8px}
+  #app .controls .seg{order:1;margin-right:0}
+  #app .controls #ctlrep{order:2;flex:0 0 auto;width:auto;justify-content:flex-start}
+  #app .controls .opts{order:3;margin-left:auto;display:flex;flex:0 0 auto;align-items:center;gap:6px}
+  #app .controls .kbinfo{order:4;flex:0 0 auto;width:auto;margin:0;gap:6px;align-items:center}
+  #app .controls .kbinfo>span{display:none!important}
+  #app .controls .kbinfo label{border:1px solid var(--line2);border-radius:999px;padding:4px 10px;background:var(--sheet)}
+  #app .controls .kbinfo .lfull{display:none}
+  #app .controls .kbinfo .lshort{display:inline}
+  #app .controls .ctl>span{display:none}
+  #app .controls .crep .rpi{display:block;position:absolute;left:10px;width:16px;height:16px;pointer-events:none;color:var(--ink)}
+  #app .controls .crep .bsel{padding-left:31px}
+  #app .controls .ctl{position:relative}
+  .kbbtn{border:1px solid var(--line2);border-radius:999px;background:var(--sheet);color:var(--muted);font:inherit;font-size:16px;line-height:1;padding:5px 11px;cursor:pointer;align-items:center}
+  .kbbtn:hover{color:var(--accent);border-color:var(--accent)}
+  @media (hover:hover) and (pointer:fine){.kbbtn{display:inline-flex}}
+  html.tab .kbbtn{display:inline-flex}
+}
