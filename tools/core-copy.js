@@ -1,5 +1,5 @@
 /* core-copy (2026-11-28): copies the shared parts in src/core/*.js and src/core/*.css (master = this repo, PhasaKAO) to the other apps.
-     node tools/core-copy.js                 → ../kor-app-en and ../lao-app (sibling clones), if they are there
+     node tools/core-copy.js                 → ../kor-app-en (sibling clone), if it is there. PhasaLAO (../lao-app) is no longer a default target (RYU 2026-11-29: not updated any more); name it to copy there anyway
      node tools/core-copy.js <repo> [...]    → only those clones
      node tools/core-copy.js --check [...]   → write nothing, list copies that are behind the master (exit 1 if any)
    Each copy's first line says "(from kor-app)" plus the master's version, so a behind app shows without a diff.
@@ -14,7 +14,7 @@ const fs = require("fs"), path = require("path");
 const here = path.join(__dirname, ".."), core = path.join(here, "src", "core");
 const args = process.argv.slice(2), check = args.includes("--check");
 let targets = args.filter(a => a !== "--check");
-if (!targets.length) targets = ["../kor-app-en", "../lao-app"].map(t => path.join(here, t)).filter(t => fs.existsSync(t));
+if (!targets.length) targets = ["../kor-app-en"].map(t => path.join(here, t)).filter(t => fs.existsSync(t));
 const parts = fs.readdirSync(core).filter(f => /\.(js|css)$/.test(f)).sort().map(f => {
   const src = fs.readFileSync(path.join(core, f), "utf8"), first = src.split("\n")[0];
   const m = first.match(/core (\S+) (v[\d.]+) \(master: kor-app src\/core\/\1\.(js|css)\)/);
