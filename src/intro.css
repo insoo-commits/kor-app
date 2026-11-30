@@ -259,3 +259,16 @@ html.introon,html.introon body{overflow:hidden}
 #intro.m.T,#intro.m.D{font-size:calc(17.5px * var(--fz,1))}
 #intro.T .row .lab small,#intro.D .row .lab small,#intro.T .lopt .nm small,#intro.T .mt .t small,#intro.D .mt .t small,#intro.T .kosub,#intro.D .kosub{font-size:.84em}
 #intro.D .lgrid .lchip{font-size:.72em}
+
+/* v3.35.2 (RYU 2026-11-30, = SpeakWorld v1.13.1 and JeyCampus): PC hero lines up. Left: badge, title, Lao line, lead, stats, start buttons, photos.
+   Right: the pass runs from the title line to the bottom of the photos, so both columns share a top and a bottom edge; the elephant stands on the pass.
+   All rows are auto, so the pass's extra height is shared out evenly between the left rows (even spacing, no single big gap). */
+#intro.D .hgrid{grid-template-columns:minmax(0,1fr) 430px;grid-template-rows:repeat(7,auto);column-gap:64px;row-gap:16px;align-items:start}
+#intro.D .hgrid>.copy,#intro.D .hgrid>.passwrap{display:contents}
+#intro.D .hgrid>.copy>*{grid-column:1;min-width:0;margin-top:0;margin-bottom:0;max-width:620px}
+#intro.D .hgrid>.copy>.badge{justify-self:start}
+#intro.D .hgrid>.copy>.strip{align-self:end}
+#intro.D .hgrid>.copy>.strip img{height:130px}
+#intro.D .hgrid>.passwrap>.pass{grid-column:2;grid-row:2/8;display:flex;flex-direction:column;align-self:stretch;z-index:1}
+#intro.D .pass>.passbody{flex:1 1 auto;align-content:space-evenly}
+#intro.D .hgrid>.passwrap>.elep{position:relative;grid-column:2;grid-row:1/2;justify-self:end;align-self:end;left:auto;right:26px;top:auto;bottom:-30px;width:80px;margin:-140px 0 0;z-index:0}

@@ -2161,6 +2161,19 @@ html.introon,html.introon body{overflow:hidden}
 #intro.T .row .lab small,#intro.D .row .lab small,#intro.T .lopt .nm small,#intro.T .mt .t small,#intro.D .mt .t small,#intro.T .kosub,#intro.D .kosub{font-size:.84em}
 #intro.D .lgrid .lchip{font-size:.72em}
 
+/* v3.35.2 (RYU 2026-11-30, = SpeakWorld v1.13.1 and JeyCampus): PC hero lines up. Left: badge, title, Lao line, lead, stats, start buttons, photos.
+   Right: the pass runs from the title line to the bottom of the photos, so both columns share a top and a bottom edge; the elephant stands on the pass.
+   All rows are auto, so the pass's extra height is shared out evenly between the left rows (even spacing, no single big gap). */
+#intro.D .hgrid{grid-template-columns:minmax(0,1fr) 430px;grid-template-rows:repeat(7,auto);column-gap:64px;row-gap:16px;align-items:start}
+#intro.D .hgrid>.copy,#intro.D .hgrid>.passwrap{display:contents}
+#intro.D .hgrid>.copy>*{grid-column:1;min-width:0;margin-top:0;margin-bottom:0;max-width:620px}
+#intro.D .hgrid>.copy>.badge{justify-self:start}
+#intro.D .hgrid>.copy>.strip{align-self:end}
+#intro.D .hgrid>.copy>.strip img{height:130px}
+#intro.D .hgrid>.passwrap>.pass{grid-column:2;grid-row:2/8;display:flex;flex-direction:column;align-self:stretch;z-index:1}
+#intro.D .pass>.passbody{flex:1 1 auto;align-content:space-evenly}
+#intro.D .hgrid>.passwrap>.elep{position:relative;grid-column:2;grid-row:1/2;justify-self:end;align-self:end;left:auto;right:26px;top:auto;bottom:-30px;width:80px;margin:-140px 0 0;z-index:0}
+
 /* core design v1.4 (master: kor-app src/core/design.css). Shared by PhasaKAO and JeyCampus.
    Edit only this master, raise the version, then run  node tools/core-copy.js  to copy it to the other apps.
    SpeakWorld's screen design of 2026-11-30 (v1.6.0–v1.11.2) ported to the two Korean apps (RYU 2026-11-30: "화면 디자인 작업한 내용을 Jay 와 KAO에 그대로 적용"):
@@ -2589,8 +2602,8 @@ html.tab #app .pnrow .pn b{font-size:15px}html.tab #app .pnrow .pn small{font-si
 (function(){var t=Date.now(),iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+" ວິ · "+s+"초)"},500);
 try{var S=JSON.parse(localStorage.getItem("kolearn-v1")||"null")||{},r=document.documentElement;if(S.theme==="light"||S.theme==="dark")r.setAttribute("data-theme",S.theme);if(S.fz)r.style.setProperty("--fz",String(S.fz));
 var h=decodeURIComponent(location.hash.replace(/^#/,""))||S.code,sn=JSON.parse(localStorage.getItem("kolearn-snap")||"null");
-if(sn&&sn.h&&sn.sig===["2026-11-30 v3.35.1",h,S.mode||"learn",innerWidth].join("|")){sn.h.forEach(function(x){var e=document.getElementById(x[0]);if(e){e.innerHTML=x[1];e.hidden=(sn.hid||[]).indexOf(x[0])>=0}});document.getElementById("app").setAttribute("data-g",sn.g);r.classList.add("snap")}}catch(e){}
-var done=0;function go(){if(done)return;done=1;["audio/index.js?v=2026-11-30%20v3.35.1","app.js?v=2026-11-30%20v3.35.1"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s)})}
+if(sn&&sn.h&&sn.sig===["2026-11-30 v3.35.2",h,S.mode||"learn",innerWidth].join("|")){sn.h.forEach(function(x){var e=document.getElementById(x[0]);if(e){e.innerHTML=x[1];e.hidden=(sn.hid||[]).indexOf(x[0])>=0}});document.getElementById("app").setAttribute("data-g",sn.g);r.classList.add("snap")}}catch(e){}
+var done=0;function go(){if(done)return;done=1;["audio/index.js?v=2026-11-30%20v3.35.2","app.js?v=2026-11-30%20v3.35.2"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s)})}
 requestAnimationFrame(function(){setTimeout(go,60)});setTimeout(go,400)})()</script>
 <script>/* v2.97: if the app has not started after 12 s (a file did not arrive), reload once by itself, then offer a button */(function(){setTimeout(function(){if(window.PK)return;var k="pk-reload",n=0;try{n=+sessionStorage.getItem(k)||0}catch(e){}if(n<1){try{sessionStorage.setItem(k,n+1)}catch(e){}location.reload();return}var bt=document.getElementById("boot");if(bt)bt.remove();document.documentElement.classList.remove("snap");var v=document.getElementById("view");if(v)v.innerHTML='<p class="empty">Could not load. Check the internet connection. · 불러오지 못했어요.<br><br><button type="button" onclick="try{sessionStorage.removeItem(&quot;pk-reload&quot;)}catch(e){}location.reload()" style="font:inherit;padding:10px 22px;border-radius:999px;border:0;background:#2E5AAC;color:#fff">Try again · 다시 시도</button></p>'},12000);window.addEventListener("load",function(){setTimeout(function(){if(window.PK)try{sessionStorage.removeItem("pk-reload")}catch(e){}},1000)})})()</script>
 </body></html>
