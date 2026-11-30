@@ -97,7 +97,7 @@ function pass(withCta){
  </div>`; }
 function how3(){ return `<div class="how3">${x.h3.map((h, i) => `<div class="hstep"><span class="k">${x.h3k[i]}</span><img src="img/ele/${h[2]}.webp" alt=""><b>${esc(h[0])}</b><small>${h[1]}</small></div>`).join("")}</div>`; }
 function menus(){ const tile = (m, i) => `<button type="button" class="mt${i >= LEARN ? " live" : ""}" data-area="${m[0]}"><span class="g"${m[1].length > 3 ? ' style="font-size:.6em"' : ""}>${m[1]}</span><span class="t"><b>${esc(m[3])}</b><small>${m[2]}</small></span></button>`;
-  return `<div class="menus"><div class="mgl">${esc(x.learn)} <span class="ko">공부</span></div>${MENUS.slice(0, LEARN).map(tile).join("")}<div class="mgl">${esc(x.live)} <span class="ko">생활</span></div>${MENUS.slice(LEARN).map((m, i) => tile(m, i + LEARN)).join("")}</div>`; }
+  return `<div class="menus" data-r="${MENUS.length % 3}"><div class="mgl">${esc(x.learn)} <span class="ko">공부</span></div>${MENUS.slice(0, LEARN).map(tile).join("")}<div class="mgl">${esc(x.live)} <span class="ko">생활</span></div>${MENUS.slice(LEARN).map((m, i) => tile(m, i + LEARN)).join("")}</div>`; }
 function osTabs(dev){ const o = dev === "phone" ? [["ios","iPhone"],["android","Android"]] : dev === "pad" ? [["ipad","iPad"],["atab","Android"]] : [["chrome","Chrome · Edge"],["safari","Mac Safari"]];
   return `<div class="otabs" role="group">${o.map(([k, l]) => `<button type="button" data-os="${dev}:${k}" class="${os[dev] === k ? "on" : ""}">${l}</button>`).join("")}</div>`; }
 function steps(dev){ const k = os[dev] === "atab" ? "android" : os[dev]; return `<ol class="steps">${x.steps[k].map(s => `<li><span>${kb(s)}</span></li>`).join("")}</ol>`; }
@@ -154,8 +154,9 @@ function pc(){ return `
    <div class="passwrap"><img class="elep" src="img/ele/main.webp" alt="">${pass(true)}</div>
   </div></div>
  <div class="band">
-  <div style="display:grid;gap:14px;align-content:start"><h2>${esc(x.s2)} <span class="kosub">${KO.s2}</span></h2><p style="margin:0;color:var(--mm);font-size:.92em">${esc(x.s2n)} ${esc(x.s1n)}</p>${how3()}</div>
-  <div><h2 style="margin-bottom:12px">${esc(x.inside)} <span class="kosub">${KO.inside}</span></h2>${menus()}<div class="gal"><img src="img/kr/gyeongbokgung.jpg" alt="경복궁"><img src="img/kr/bulguksa.jpg" alt="불국사"><img src="img/kr/hanbok.jpg" alt="한복" style="object-position:center 25%"></div></div>
+  <div class="hblk" style="display:grid;gap:12px;align-content:start"><h2>${esc(x.s2)} <span class="kosub">${KO.s2}</span></h2>${how3()}</div>
+  <div><h2 style="margin-bottom:12px">${esc(x.inside)} <span class="kosub">${KO.inside}</span></h2>${menus()}</div>
+  <div class="gal"><img src="img/kr/gyeongbokgung.jpg" alt="경복궁"><img src="img/kr/bulguksa.jpg" alt="불국사"><img src="img/kr/hanbok.jpg" alt="한복" style="object-position:center 25%"></div>
  </div>
  <div class="inst"><img class="bg" src="img/kr/lanterns.jpg" alt="">
   <div style="display:grid;gap:14px;align-content:start">${detectChip("pc")}<h2 style="font-size:1.5em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.92em">${esc(x.itn)}</p>${osTabs("pc")}${steps("pc")}</div>
