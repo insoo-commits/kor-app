@@ -650,7 +650,7 @@ document.addEventListener("click", ev => { if (!ev.target.closest("#bsel")) ddCl
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") ddClose(); });
 /* ---------- keyboard (same keys as lao-app v2.74, RYU 2026-11-20, v2.23) ----------
    Space pause / resume (idle: 묶음 재생) · C 연속 재생 · G 묶음 재생 (again = stop) · Esc stop · ← → previous / next line
-   , . previous / next lesson · Enter this line without end (∞) · 1-5 횟수 · - = 속도 · S W E tabs (was Q W E; S since v2.79, same keys in all apps, RYU 2026-11-26) · ? list of keys.
+   , . previous / next lesson · 1-5 (0 = ∞) 횟수 · - = 속도 · S W E tabs (was Q W E; S since v2.79, same keys in all apps, RYU 2026-11-26) · ? list of keys.
    Keys go by e.code too, so they work with the Korean or Lao keyboard on; ↑ ↓ still scroll. */
 function setSayLo(v){ S.sayLo = !!v; save(); const c = $("loChk"); if (c) c.checked = S.sayLo; }
 { const c = $("loChk"); if (c){ c.checked = S.sayLo !== false; c.addEventListener("change", () => { setSayLo(c.checked); try { c.blur(); } catch (e) {} }); } }
