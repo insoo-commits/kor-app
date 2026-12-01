@@ -317,3 +317,16 @@ html #app .spk.on,html #app .now>.spk,html #app .rowbtns.now .spk{background:var
 html #app .spk.on .ico,html #app .now>.spk .ico,html #app .rowbtns.now .spk .ico{color:#fff}
 html #app .wrep.on,html #app .word.playing .wrep,html #app .sec:has(.letters.playing) .hrep,html #app .sec:has(.rows.playing) .hrep,html #app .sec.playing>h3 .hrep{transform:none;background:var(--a1);border-color:var(--a1);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--a1) 22%,transparent),0 2px 6px rgba(0,0,0,.18)}
 html #app .wrep.on *,html #app .word.playing .wrep *,html #app .sec:has(.letters.playing) .hrep *,html #app .sec:has(.rows.playing) .hrep *,html #app .sec.playing>h3 .hrep *{color:#fff}
+/* v3.45.0 RYU 2026-12-01: the soft light circle at the hero top-right is now a white badge with the Korean and Lao flags crossed
+   (friendship pin, same as JeyCampus v1.52.0 / SpeakWorld v1.26.0; img/flag/x-lo.svg from kor-app-en tools/flags/cross.py); the elephant steps left */
+#app .top::before{display:none}
+#app .top .hflag{position:absolute;top:16px;right:22px;width:82px;height:82px;border-radius:50%;z-index:2;pointer-events:none;background:#fff;
+ border:3px solid #fff;box-shadow:0 0 0 7px rgba(255,255,255,.18),0 0 36px 10px rgba(255,255,255,.32),0 6px 14px rgba(0,0,0,.28)}
+#app .top .hflag img{display:block;width:100%;height:100%;border-radius:50%}
+#app .top .hflag::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 22%,rgba(255,255,255,.35),rgba(255,255,255,0) 40%),radial-gradient(circle at 50% 50%,transparent 66%,rgba(0,0,0,.10) 100%)}
+#app header.top img.elehd{right:114px!important}
+@media (max-width:600px){
+ #app .top .hflag{top:7px;right:5px;width:37px;height:37px;border-width:2px;box-shadow:0 0 0 3px rgba(255,255,255,.18),0 0 16px 4px rgba(255,255,255,.3),0 3px 8px rgba(0,0,0,.25)}
+ #app header.top img.elehd{right:38px!important;max-height:58px!important;top:8px}
+ #app .top .brand{max-width:calc(100% - 100px)}
+}
