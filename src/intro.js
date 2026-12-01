@@ -265,10 +265,13 @@ document.addEventListener("keydown", ev => { if (!box) return; if (ev.key === "E
 /* a way back: a button under the theme row */
 { const pf = document.getElementById("prefs"); if (pf){ const p = document.createElement("p"); p.className = "introline";
   const b = document.createElement("button"); b.type = "button"; b.className = "pb"; b.innerHTML = '<img src="icon-192.png" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-4px"> PhasaKAO <span class="ko">첫 화면</span>';
-  b.addEventListener("click", open); p.appendChild(b); pf.after(p); } }
+  b.addEventListener("click", () => window.PK.intro()); p.appendChild(b);   /* v3.48.0: a fresh load, as the title */ pf.after(p); } }
 
 /* open: no lesson link in the address and not yet closed in this visit; a refresh keeps whichever screen was showing */
 let st = null; try { st = sessionStorage.getItem("pk-intro"); } catch (e) {}
 if (st === "open" || (location.hash.length <= 1 && st !== "closed")) open();
-PK.intro = open;
+/* v3.48.0 (RYU 2026-12-02, as JeyCampus v1.57.0): from the lessons back to the intro = a fresh page load (as the first visit), so nothing of
+   the lesson screen (the blurred top on iPad, scroll, sticky bar) carries over into the intro. The page opens on the intro (pk-intro "open", see above). */
+PK.intro = () => { if (box) return; try { sessionStorage.setItem("pk-intro", "open"); } catch (e) { open(); return; }
+  try { window.scrollTo(0, 0); } catch (e) {} location.reload(); };   // at the top first: the browser would bring the reloaded page back to the lesson's scroll
 })();
