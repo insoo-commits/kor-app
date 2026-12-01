@@ -849,3 +849,17 @@ window.PK = {S, save, applyPrefs, setSayLo, speak: speakOne, quiet, ver: META.ve
   new ResizeObserver(() => requestAnimationFrame(fit)).observe(c.parentNode || c);
   new MutationObserver(() => requestAnimationFrame(fit)).observe(r, {childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"]});
   addEventListener("resize", fit); fit(); })();
+
+/* v3.41.0 RYU 2026-12-01 (= SpeakWorld v1.21, JeyCampus v1.48): the elephant at the top right, on the next-lesson card and on the intro blinks now and then,
+   curious and waiting: a quick close-open every 2.5–6.5 s, sometimes twice, and every 4th blink a small head tilt (.eletilt, app.css).
+   Closed-eye pictures main-b / think-b are swapped in for ~0.13 s. Off with reduced motion and while the tab is hidden. */
+(function () { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const Q = "img.elehd,img.nxele,img.elep", RE = /img\/ele\/(main|think)\.webp$/;
+  ["main", "think"].forEach(n => { const i = new Image(); i.src = "img/ele/" + n + "-b.webp"; i.decode && i.decode().catch(() => {}); });
+  const vis = () => [...document.querySelectorAll(Q)].filter(e => RE.test(e.getAttribute("src") || "") && e.complete && e.offsetParent);
+  const shut = (els, ms) => { els.forEach(e => { e.dataset.eo = e.getAttribute("src"); e.src = e.dataset.eo.replace(".webp", "-b.webp"); });
+    setTimeout(() => els.forEach(e => { if (e.dataset.eo) { e.src = e.dataset.eo; delete e.dataset.eo; } }), ms); };
+  let n = 0; const tick = () => { setTimeout(tick, 2500 + Math.random() * 4000); if (document.hidden) return; const els = vis(); if (!els.length) return; n++;
+    if (n % 4 === 0) els.forEach(e => { e.classList.remove("eletilt"); void e.offsetWidth; e.classList.add("eletilt"); });
+    shut(els, 120 + Math.random() * 40); if (Math.random() < .25) setTimeout(() => shut(vis(), 110), 260); };
+  setTimeout(tick, 1800); })();
