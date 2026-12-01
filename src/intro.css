@@ -3,6 +3,9 @@
 #intro{position:fixed;inset:0;z-index:900;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
   --txt:"Noto Sans Lao Looped","Noto Sans Lao","Phetsarath OT","IBM Plex Sans KR",system-ui,sans-serif}
 html.introon,html.introon body{overflow:hidden}
+/* v3.49.0 (RYU 2026-12-02): no flash of the lesson screen before the intro (html.introwait, set in index.html's head) */
+html.introwait #app{visibility:hidden}
+html.introwait,html.introwait body{background:#0C1F4A!important}
 #intro h1,#intro h2,#intro h3{color:inherit}
 #intro .brand,#intro .top,#intro .stats,#intro .band,#intro .pn{background:none;border:0;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 #intro .top{min-height:0;padding:0;overflow:visible;flex-wrap:nowrap;isolation:auto;gap:0}
@@ -318,6 +321,8 @@ html.introon,html.introon body{overflow:hidden}
 @keyframes jwbar{0%{transform:translateX(-110%)}100%{transform:translateX(290%)}}
 @media (prefers-reduced-motion:reduce){.jw *{animation:none!important}}
 .jw.out{opacity:0;transition:opacity .35s}
+/* v3.49.0: the home-screen start screen (#pklaunch, src/launch.js) = the picture in img/splash, so nothing moves; a loading line only when it is slow */
+.jw.jl *{animation:none!important}.jw.jl .jw-lm{font-size:13px;opacity:0;animation:jwlm .4s ease-out forwards!important}@keyframes jwlm{to{opacity:.6}}
 
 /* RYU 2026-12-01 (= SpeakWorld v1.22.1): install box buttons and the address copy button one size; intro.js eqBtns gives them one width;
    the "see how" button brings the steps up and lights them once */

@@ -7,7 +7,7 @@ const fs = require("fs"), path = require("path");
 const root = __dirname, src = path.join(root, "src");
 const bundles = process.argv[2] || path.join(root, "data");
 const M = require(path.join(src, "meta.js"));
-const VER = "2026-12-02 v3.48.2";
+const VER = "2026-12-02 v3.49.0";
 const STATS_PUBLIC = /^\s*statsPublic: true,/m.test(fs.readFileSync(path.join(src, "app-config.js"), "utf8"));   // core stats (2026-11-28): the switch is in app-config.js
 const read = f => fs.readFileSync(path.join(src, f), "utf8");
 fs.mkdirSync(path.join(root, "data"), {recursive: true});
@@ -73,6 +73,7 @@ function tabCss(src){
 }
 const coreCss = fs.readdirSync(path.join(src, "core")).filter(f => f.endsWith(".css") && f !== "look.css" && f !== "design.css").sort().map(f => read("core/" + f)).join("\n");   // shared CSS parts first, so the app's own CSS can still adjust them (core edge v1.0, 2026-11-28)
 const appCss = read("core/look.css") + "\n" + read("app.css");   // lesson-screen look: shared core look.css (PhasaKAO + JeyCampus), then this app's own app.css (2026-11-28)
+const LAUNCH = require(path.join(src, "launch.js"));
 const css = coreCss + "\n" + appCss + tabCss(appCss) + "\n" + read("tab.css") + "\n" + read("skin.css") + "\n" + read("playbar.css") + "\n" + read("intro.css") + "\n" + read("core/design.css") /* core design v1.0 last: SpeakWorld's 2026-11-30 screen design (RYU) */, body = read("body.html"), clip = read("clip.js"), js = read("app-config.js") + "\n" + fs.readdirSync(path.join(src, "core")).filter(f => f.endsWith(".js")).sort().map(f => read("core/" + f)).join("\n") + "\n" + clip + "\n" + read("audiopack.js") + "\n" + read("app.js") + "\n" + read("intro.js");
 
 // audio: audio/list.json = every clip the app can use; audio/index.js = the clips that exist as mp3 in audio/
@@ -111,13 +112,14 @@ fs.writeFileSync(path.join(root, "index.html"), `<!doctype html>
 <title>PhasaKAO</title>
 <meta name="description" content="ແອັບຮຽນພາສາເກົາຫຼີສຳລັບຄົນລາວ">
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="PhasaKAO"><meta name="application-name" content="PhasaKAO"><meta name="theme-color" content="#1F5F8F">
-<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">${fs.existsSync(path.join(root, "img", "splash", "links.html")) ? fs.readFileSync(path.join(root, "img", "splash", "links.html"), "utf8").trim() : ""}
 <!-- link preview (RYU 2026-11-28) --><meta property="og:type" content="website"><meta property="og:site_name" content="PhasaKAO"><meta property="og:url" content="https://phasakao.pages.dev/"><meta property="og:title" content="PhasaKAO · 한국어 배우기"><meta property="og:description" content="ຮຽນພາສາເກົາຫຼີຕາມຫົວຂໍ້ ງ່າຍໆ ທຸກມື້ · 라오스 학습자를 위한 한국어"><meta property="og:image" content="https://phasakao.pages.dev/og.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://phasakao.pages.dev/og.jpg?v=1"><!-- /link preview -->
 <link rel="preconnect" href="https://fonts.googleapis.com">${fonts}
-<script>(function(){var n=navigator,t=n.maxTouchPoints>0||"ontouchstart" in window;if((/iPad/.test(n.userAgent)||(/Macintosh/.test(n.userAgent)&&t))||(t&&Math.min(screen.width,screen.height)>=700))document.documentElement.classList.add("tab")})()</script>
+<script>(function(){var n=navigator,t=n.maxTouchPoints>0||"ontouchstart" in window;if((/iPad/.test(n.userAgent)||(/Macintosh/.test(n.userAgent)&&t))||(t&&Math.min(screen.width,screen.height)>=700))document.documentElement.classList.add("tab")})()</script><script>/* v3.49.0 (RYU 2026-12-02, as JeyCampus v1.55.0): when the intro will open, the lesson screen stays hidden (the intro's deep blue) until the intro is drawn; intro.js takes it off */(function(){try{var s=sessionStorage.getItem("pk-intro");if(s==="open"||(location.hash.length<=1&&s!=="closed"))document.documentElement.classList.add("introwait")}catch(e){}})()</script>
 <style>body{margin:0}
 ${css}</style></head>
 <body>
+<script>/* home-screen start screen, src/launch.js */(function(){var INNER=${LAUNCH.inner.toString()};(${LAUNCH.run.toString()})()})()</script>
 ${body}
 <div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#1F5F8F;color:#fff;font:600 14px 'Noto Sans Lao Looped','IBM Plex Sans KR',system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap;max-width:calc(100vw - 32px);box-sizing:border-box"><div style="flex:none;width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span style="overflow:hidden;text-overflow:ellipsis">ກຳລັງໂຫຼດ… ກະລຸນາລໍຖ້າ <span style="font-family:'IBM Plex Sans KR',sans-serif">불러오는 중</span> <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}/* v3.48.1 (RYU 2026-12-02, = SpeakWorld v1.27.2): this bottom pill waits 1.2 s, so a normal start no longer blinks it */#boot{animation:bootin .25s ease-out 1.2s both}@keyframes bootin{from{opacity:0;visibility:hidden}}</style></div>
 <script>/* v2.99 (RYU 2026-11-28, as PhasaLAO): settings and the last screen at once from this device, before app.js (600 KB) and the lesson data arrive.
@@ -128,7 +130,7 @@ var h=decodeURIComponent(location.hash.replace(/^#/,""))||S.code,sn=JSON.parse(l
 if(sn&&sn.h&&sn.sig===[${JSON.stringify(VER)},h,S.mode||"learn",innerWidth].join("|")){sn.h.forEach(function(x){var e=document.getElementById(x[0]);if(e){e.innerHTML=x[1];e.hidden=(sn.hid||[]).indexOf(x[0])>=0}});document.getElementById("app").setAttribute("data-g",sn.g);r.classList.add("snap")}}catch(e){}
 var done=0;function go(){if(done)return;done=1;["audio/index.js?v=${encodeURIComponent(VER)}","app.js?v=${encodeURIComponent(VER)}"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s)})}
 requestAnimationFrame(function(){setTimeout(go,60)});setTimeout(go,400)})()</script>
-<script>/* v2.97: if the app has not started after 12 s (a file did not arrive), reload once by itself, then offer a button */(function(){setTimeout(function(){if(window.PK)return;var k="pk-reload",n=0;try{n=+sessionStorage.getItem(k)||0}catch(e){}if(n<1){try{sessionStorage.setItem(k,n+1)}catch(e){}location.reload();return}var bt=document.getElementById("boot");if(bt)bt.remove();document.documentElement.classList.remove("snap");var v=document.getElementById("view");if(v)v.innerHTML='<p class="empty">Could not load. Check the internet connection. · 불러오지 못했어요.<br><br><button type="button" onclick="try{sessionStorage.removeItem(&quot;pk-reload&quot;)}catch(e){}location.reload()" style="font:inherit;padding:10px 22px;border-radius:999px;border:0;background:#2E5AAC;color:#fff">Try again · 다시 시도</button></p>'},12000);window.addEventListener("load",function(){setTimeout(function(){if(window.PK)try{sessionStorage.removeItem("pk-reload")}catch(e){}},1000)})})()</script>
+<script>/* v2.97: if the app has not started after 12 s (a file did not arrive), reload once by itself, then offer a button */(function(){setTimeout(function(){if(window.PK)return;var k="pk-reload",n=0;try{n=+sessionStorage.getItem(k)||0}catch(e){}if(n<1){try{sessionStorage.setItem(k,n+1)}catch(e){}location.reload();return}var bt=document.getElementById("boot");if(bt)bt.remove();document.documentElement.classList.remove("snap","introwait");var v=document.getElementById("view");if(v)v.innerHTML='<p class="empty">Could not load. Check the internet connection. · 불러오지 못했어요.<br><br><button type="button" onclick="try{sessionStorage.removeItem(&quot;pk-reload&quot;)}catch(e){}location.reload()" style="font:inherit;padding:10px 22px;border-radius:999px;border:0;background:#2E5AAC;color:#fff">Try again · 다시 시도</button></p>'},12000);window.addEventListener("load",function(){setTimeout(function(){if(window.PK)try{sessionStorage.removeItem("pk-reload")}catch(e){}},1000)})})()</script>
 </body></html>
 `);
 fs.writeFileSync(path.join(root, "manifest.webmanifest"), JSON.stringify({

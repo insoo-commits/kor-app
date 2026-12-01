@@ -270,6 +270,7 @@ document.addEventListener("keydown", ev => { if (!box) return; if (ev.key === "E
 /* open: no lesson link in the address and not yet closed in this visit; a refresh keeps whichever screen was showing */
 let st = null; try { st = sessionStorage.getItem("pk-intro"); } catch (e) {}
 if (st === "open" || (location.hash.length <= 1 && st !== "closed")) open();
+document.documentElement.classList.remove("introwait");   // v3.49.0: the intro is drawn (or not wanted), the page can show (see build.js)
 /* v3.48.0 (RYU 2026-12-02, as JeyCampus v1.57.0): from the lessons back to the intro = a fresh page load (as the first visit), so nothing of
    the lesson screen (the blurred top on iPad, scroll, sticky bar) carries over into the intro. The page opens on the intro (pk-intro "open", see above). */
 PK.intro = () => { if (box) return; try { sessionStorage.setItem("pk-intro", "open"); } catch (e) { open(); return; }
