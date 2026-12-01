@@ -183,9 +183,23 @@ function open(){
   render();
   try { sessionStorage.setItem("pk-intro", "open"); } catch (e) {}   // a refresh keeps the intro
 }
+/* v3.39.0 (RYU 2026-12-01, same as SpeakWorld / JeyCampus): on the way into the lessons, about 3 s of a wait screen: the elephant
+   saying 안녕하세요!, the message in the middle and one Korean phrase with its Lao meaning (next one each time) */
+const WPH = [["감사합니다", "ຂອບໃຈ"], ["괜찮아요", "ບໍ່ເປັນຫຍັງ"], ["맛있어요", "ແຊບ"], ["천천히 말해 주세요", "ກະລຸນາເວົ້າຊ້າໆ"], ["다시 한번 말해 주세요", "ກະລຸນາເວົ້າອີກເທື່ອໜຶ່ງ"],
+  ["화장실이 어디예요?", "ຫ້ອງນ້ຳຢູ່ໃສ?"], ["얼마예요?", "ເທົ່າໃດ?"], ["만나서 반가워요", "ຍິນດີທີ່ໄດ້ຮູ້ຈັກ"]];
+function waitShow(){ try {
+  let n = 0; try { n = (+localStorage.getItem("pk-tip") || 0) % WPH.length; localStorage.setItem("pk-tip", n + 1); } catch (e) {}
+  const t = theme(), dk = t === "dark" || (t !== "light" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches), p = WPH[n];
+  const d = document.createElement("div"); d.className = "jw" + (dk ? " dk" : ""); d.style.setProperty("--wc", "#1F5F8F");
+  d.innerHTML = '<div class="jw-mark" aria-hidden="true">한</div><div class="jw-c"><div class="jw-hi"><span class="jw-bub">안녕하세요!</span><img src="img/ele/main.webp" alt="" width="96" height="96"></div>' +
+    '<div class="jw-nm"><b>한국어</b> · ພາສາເກົາຫຼີ</div><div class="jw-bar"><i></i></div><div class="jw-msg">ກຳລັງໂຫຼດ… · 불러오는 중</div></div>' +
+    '<div class="jw-tip"><b>ຄຳເວົ້າມື້ນີ້ · 오늘의 한마디</b><span class="jw-ko">' + p[0] + '</span><span class="jw-en">' + p[1] + '</span></div>';
+  document.body.appendChild(d); setTimeout(() => { d.classList.add("out"); setTimeout(() => d.remove(), 400); }, 2600);
+} catch (e) {} }
 function close(){
   stopSample();
   try { sessionStorage.setItem("pk-intro", "closed"); } catch (e) {}   // a refresh keeps the main screen
+  if (box) waitShow();
   if (box){ box.remove(); box = null; } document.documentElement.classList.remove("introon");
 }
 let rT = 0;
