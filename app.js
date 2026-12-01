@@ -1516,6 +1516,7 @@ function render(){
     { const sp = art.querySelector("#statsPage"); if (sp) STP.page(sp); const sv = art.querySelector("#surveyPage"); if (sv) SV.form(sv, true); }   // 학습 통계 · 의견 보내기 pages (src/stats.js, v2.68)
     { const tr = art.querySelector("#tpRandom"); if (tr) tprMount(tr); }   // TOPIK random practice (as KoJey, v2.70)
     if ((b.code.startsWith("TP-") || b.code.startsWith("HP-")) && !art.querySelector(".ib")) ibGroup(art);   // v2.77 (RYU): help pages in section boxes too
+    if (b.code.startsWith("TP-") && !art.querySelector("#tpRandom")) tpBox(art);   // v3.43 (RYU 2026-12-01): TOPIK guide = one pale box like the lesson head
     if (b.code.startsWith("HP-")){ art.classList.add("hpinfo");
       { const lead = []; let n = art.querySelector(".sub2"); n = n ? n.nextSibling : null;   // text before the first section box: a box of its own
         while (n && !(n.nodeType === 1 && (n.classList.contains("ib") || /^H[23]$/.test(n.tagName)))) { if (!(n.nodeType === 1 && n.classList.contains("poster"))) lead.push(n); n = n.nextSibling; }
@@ -1554,6 +1555,19 @@ function tqView(b, bare){ TQB[b.code] = b;
 const tqScript = au => h("div", {class: "tqs ko"}, au.map(l => h("div", null, WHO[l[0]] ? h("b", null, WHO[l[0]]) : null, l[1])));
 /* picture questions (v1.18.11, RYU): the four pictures themselves are the answer buttons */
 /* v1.19.18: wrap each h3 and what follows it (up to the next h3 or h2) in the .ib box used on the 대한민국 pages */
+/* TOPIK guide pages (RYU 2026-12-01, v3.43): the title is already in the lesson head, so the page's own h2 goes; a quick-facts table
+   becomes a box of its own; all boxes sit in one pale rounded box like the lesson head (core design §24), table boxes across the
+   top, the others two by two in page order */
+function tpBox(art){ art.classList.add("tpinfo");
+  art.querySelectorAll(":scope > .two").forEach(t => t.replaceWith(...[...t.children].map(d => d.classList.contains("ib") ? d : d.children.length === 1 && d.firstElementChild.classList.contains("ib") ? d.firstElementChild : (d.classList.add("ib"), d))));
+  art.querySelectorAll(":scope > table.facts").forEach(t => { const ib = h("div", {class: "ib ib-f"}), bb = h("div", {class: "ibb"}); t.replaceWith(ib); ib.append(bb); bb.append(t); });
+  const L = [...art.querySelectorAll(":scope > .ib")]; if (!L.length) return;
+  const box = h("div", {class: "tpbox"}); L[0].before(box);
+  const wide = L.filter(e => e.querySelector("table")), rest = L.filter(e => !wide.includes(e));
+  wide.forEach(e => { e.classList.add("sp2"); box.append(e); });
+  box.append(...rest); if (rest.length % 2) rest[rest.length - 1].classList.add("sp2");   // page order kept (TOPIK I before II); an odd last box goes across
+  box.classList.add("bal");
+}
 function ibGroup(art){
   const box = (h3, items) => { const ib = h("div", {class: "ib"}), bb = h("div", {class: "ibb"}); h3.replaceWith(ib); ib.append(h3, bb); bb.append(...items); return ib; };
   art.querySelectorAll(".two > div").forEach(d => { const f = d.firstElementChild; if (f && f.tagName === "H3") { const rest = [...d.childNodes].filter(n => n !== f); box(f, rest); } });
