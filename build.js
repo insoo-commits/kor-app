@@ -7,7 +7,7 @@ const fs = require("fs"), path = require("path");
 const root = __dirname, src = path.join(root, "src");
 const bundles = process.argv[2] || path.join(root, "data");
 const M = require(path.join(src, "meta.js"));
-const VER = "2026-12-02 v3.48.0";
+const VER = "2026-12-02 v3.48.1";
 const STATS_PUBLIC = /^\s*statsPublic: true,/m.test(fs.readFileSync(path.join(src, "app-config.js"), "utf8"));   // core stats (2026-11-28): the switch is in app-config.js
 const read = f => fs.readFileSync(path.join(src, f), "utf8");
 fs.mkdirSync(path.join(root, "data"), {recursive: true});
@@ -119,7 +119,7 @@ fs.writeFileSync(path.join(root, "index.html"), `<!doctype html>
 ${css}</style></head>
 <body>
 ${body}
-<div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#1F5F8F;color:#fff;font:600 14px 'Noto Sans Lao Looped','IBM Plex Sans KR',system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap;max-width:calc(100vw - 32px);box-sizing:border-box"><div style="flex:none;width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span style="overflow:hidden;text-overflow:ellipsis">ກຳລັງໂຫຼດ… ກະລຸນາລໍຖ້າ <span style="font-family:'IBM Plex Sans KR',sans-serif">불러오는 중</span> <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style></div>
+<div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#1F5F8F;color:#fff;font:600 14px 'Noto Sans Lao Looped','IBM Plex Sans KR',system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap;max-width:calc(100vw - 32px);box-sizing:border-box"><div style="flex:none;width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span style="overflow:hidden;text-overflow:ellipsis">ກຳລັງໂຫຼດ… ກະລຸນາລໍຖ້າ <span style="font-family:'IBM Plex Sans KR',sans-serif">불러오는 중</span> <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}/* v3.48.1 (RYU 2026-12-02, = SpeakWorld v1.27.2): this bottom pill waits 1.2 s, so a normal start no longer blinks it */#boot{animation:bootin .25s ease-out 1.2s both}@keyframes bootin{from{opacity:0;visibility:hidden}}</style></div>
 <script>/* v2.99 (RYU 2026-11-28, as PhasaLAO): settings and the last screen at once from this device, before app.js (600 KB) and the lesson data arrive.
    app.js keeps the copy ("kolearn-snap") and takes it away with the pill at its first full render. The two scripts load after this first paint. */
 (function(){var t=Date.now(),iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+" ວິ · "+s+"초)"},500);
