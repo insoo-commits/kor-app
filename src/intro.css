@@ -318,3 +318,11 @@ html.introon,html.introon body{overflow:hidden}
 @keyframes jwbar{0%{transform:translateX(-110%)}100%{transform:translateX(290%)}}
 @media (prefers-reduced-motion:reduce){.jw *{animation:none!important}}
 .jw.out{opacity:0;transition:opacity .35s}
+
+/* RYU 2026-12-01 (= SpeakWorld v1.22.1): install box buttons and the address copy button one size; intro.js eqBtns gives them one width;
+   the "see how" button brings the steps up and lights them once */
+#intro .dl .go,#intro .addr button{min-width:64px;flex:none;box-sizing:border-box;padding:9px 12px;border-radius:10px;font-size:.82em;font-weight:700;text-align:center;white-space:nowrap}
+#intro .addr{padding-right:14px}#intro .addr button{font-size:.911em}
+#intro .otabs,#intro .steps{scroll-margin-top:72px}
+#intro .steps.flash{border-radius:12px;animation:hflash 1.8s ease-in-out}
+@keyframes hflash{0%,100%{outline:2.5px solid transparent;outline-offset:6px}25%,65%{outline:2.5px solid currentColor;outline-offset:6px}}
