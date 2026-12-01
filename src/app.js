@@ -411,8 +411,7 @@ function quizEnd(){
     wrong.length ? h("div", {class: "qwrong"}, h("h3", {class: "qz-sh"}, "ຂໍ້ທີ່ຄວນເບິ່ງອີກ ", h("span", {class: "ko"}, "다시 볼 문제")),
       wrong.map(q => h("div", {class: "qw", "data-say": (q.w || [])[0] || (q.toLo ? q.q : q.a)}, spk(), h("span", {class: q.toLo ? "ko" : ""}, qText(q)), h("b", {class: q.toLo ? "" : "ko"}, q.a)))) : null,
     h("div", {class: "rowbtns", style: "justify-content:center"},
-      wrong.length && wrong.length < N ? h("button", {class: "btn primary", type: "button", onclick: () => { stopPlay(); quiz = {code: quiz.code, review: quiz.review, again: 1, qs: wrong.map(q => Object.assign({}, q, {picked: null})), at: 0, right: 0}; render(); }}, "ສະເພາະຂໍ້ທີ່ຜິດ ", h("span", {class: "ko"}, "틀린 것만")) : null,
-      h("button", {class: "btn" + (wrong.length && wrong.length < N ? "" : " primary"), type: "button", onclick: () => { stopPlay(); quiz = null; render(); }}, T.again))];
+      h("button", {class: "btn primary", type: "button", onclick: () => { stopPlay(); quiz = null; render(); }}, T.again))];
 }
 function renderQuiz(b){ const r = quizBody(b); return (quiz && quiz.review ? [wbBook(), quiz.at < quiz.qs.length ? revHead() : null].concat(r) : [].concat(r)).concat([pnRow(b.code)]); }   // prev / next lesson under the quiz too (RYU 2026-11-29)   // 오답 노트 list above the review (v2.99)
 /* 확인퀴즈 (SpeakWorld v1.11.0, RYU 2026-11-30, same as JeyCampus v1.40.0): head row = type pill + progress bar (green right, red wrong) + n/N + ✓ score;
@@ -587,7 +586,7 @@ async function tqPlay(q, btn){
    without repeats until the area is used up; the mock tests take one question of each type in the order of the real test.
    Wrong answers anywhere in TOPIK are kept in S.tpWrong (by their page key), and "ຂໍ້ທີ່ຂ້ອຍຜິດ" asks them again. */
 const TPA = {all: ["TP-B", "TP-C", "TP-D", "TP-F", "TP-G"], "TP-B": ["TP-B"], "TP-C": ["TP-C"], "TP-D": ["TP-D"], "TP-F": ["TP-F"], "TP-G": ["TP-G"]};
-const TPN = [["all", "ທຸກພາກ", "전체"], ["TP-B", "TOPIK I ຟັງ", "Ⅰ 듣기"], ["TP-C", "TOPIK I ອ່ານ", "Ⅰ 읽기"], ["TP-D", "TOPIK II ຟັງ", "Ⅱ 듣기"], ["TP-F", "TOPIK II ອ່ານ", "Ⅱ 읽기"], ["TP-G", "ຄຳສັບ ແລະ ໄວຍາກອນ", "어휘·문법"], ["wrong", "ຂໍ້ທີ່ຂ້ອຍຜິດ", "틀린 문제"]];
+const TPN = [["all", "ທຸກພາກ", "전체"], ["TP-B", "TOPIK I ຟັງ", "Ⅰ 듣기"], ["TP-C", "TOPIK I ອ່ານ", "Ⅰ 읽기"], ["TP-D", "TOPIK II ຟັງ", "Ⅱ 듣기"], ["TP-F", "TOPIK II ອ່ານ", "Ⅱ 읽기"], ["TP-G", "ຄຳສັບ ແລະ ໄວຍາກອນ", "어휘·문법"]];
 const MOCK = {
   "TP-H-01": ["TP-B-01", "TP-B-02", "TP-B-03", "TP-B-04", "TP-B-05", "TP-B-06", "TP-B-07", "TP-B-08", "TP-B-09", ["TP-B-10", "TP-B-11"],
               "TP-C-01", "TP-C-02", "TP-C-02", "TP-C-03", "TP-C-04", "TP-C-05", "TP-C-06", "TP-C-07", ["TP-C-08", "TP-C-09"], "TP-C-10"],
@@ -640,7 +639,7 @@ function pageBundle(b){ const refs = pageRefs(b.code); TPREF[b.code] = refs;
 function newPage(code){ delete S.tpPage[code]; tpClear(code); save(); render(); }
 /* random practice page */
 function tprMount(box){
-  const st = S.tpr = S.tpr || {area: "all", n: 10};
+  const st = S.tpr = S.tpr || {area: "all", n: 10}; if (!TPA[st.area]) st.area = "all";   /* RYU 2026-12-01: no more 틀린 문제 retry */
   const units = a => a === "wrong" ? Object.keys(S.tpWrong || {}).map(k => { const [c, r] = k.split("#"), [i, j] = r.split(".").map(Number); return [c, i, isNaN(j) ? undefined : j]; }).filter(r => bundle(r[0]))
     : tpBundles(TPA[a]).flatMap(b => b.tq.map((q, i) => [b.code, i]));
   const size = r => { const q = bundle(r[0]).tq[r[1]]; return r[2] == null && q.qs ? q.qs.length : 1; };
