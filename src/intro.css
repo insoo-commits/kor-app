@@ -331,3 +331,27 @@ html.introwait,html.introwait body{background:#0C1F4A!important}
 #intro .otabs,#intro .steps{scroll-margin-top:72px}
 #intro .steps.flash{border-radius:12px;animation:hflash 1.8s ease-in-out}
 @keyframes hflash{0%,100%{outline:2.5px solid transparent;outline-offset:6px}25%,65%{outline:2.5px solid currentColor;outline-offset:6px}}
+/* v3.50.0 (RYU 2026-12-02, = JeyCampus v1.62.0 phone intro A안): less room above the logo, an even deep-navy layer over the photo with a soft
+   text shadow so the white words stand clear, and tighter gaps between the parts. Phones only (#intro.P). */
+#intro.P .hero{padding:calc(16px + env(safe-area-inset-top,0px)) 18px 20px;min-height:0}
+#intro.P .hero .top{margin-bottom:0}
+#intro.P .hero .copy{margin-top:22px;gap:8px}
+#intro.P .hero h1{font-size:2.2em}
+#intro.P .hero .losub{font-size:.98em}
+#intro.P .hero .lead{font-size:.86em;line-height:1.5}
+#intro.P .hero .stats{margin-top:2px}
+#intro.P .hero .stats b{font-size:1.28em}
+#intro.P .hero .sbtn{min-height:38px}
+#intro.P .hero::after{background:linear-gradient(180deg,color-mix(in srgb,var(--deep) 80%,transparent) 0%,color-mix(in srgb,var(--deep) 66%,transparent) 40%,color-mix(in srgb,var(--deep) 80%,transparent) 72%,var(--deep) 100%)!important}
+#intro.P .hero h1,#intro.P .hero .losub,#intro.P .hero .lead,#intro.P .hero .stats,#intro.P .brand{text-shadow:0 1px 2px rgba(0,12,36,.55),0 2px 14px rgba(0,12,36,.45)!important}
+#intro.P .sec{padding:16px 16px 0;gap:10px}
+#intro.P .passhead{padding-top:10px;padding-bottom:10px}
+#intro.P .passbody{padding-top:2px;padding-bottom:8px}
+#intro.P .row{padding:7px 0}
+#intro.P .sample{margin-top:4px;padding:8px 12px}
+#intro.P .passfoot{padding-top:8px;padding-bottom:10px}
+#intro.P .menus{gap:6px}
+#intro.P .mt{padding-top:3px;padding-bottom:3px}
+#intro.P .inst{margin:16px 10px 0;padding:18px 16px;gap:10px}
+#intro.P .dl{padding-top:9px;padding-bottom:9px}
+#intro.P .foot{padding:16px 20px 6px}
