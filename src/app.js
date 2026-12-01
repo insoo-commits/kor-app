@@ -176,6 +176,17 @@ function tipP(t){
   if (!m || /→/.test(m[1]) || (!m[2] && /[가-힣]\s?\(/.test(m[1]))) return h("p", {class: "bl"}, koMix(t));
   return h("p", {class: "bl ex"}, h("span", {class: "bk"}, koMix(m[1].replace(/[:\s]+$/, ""))), h("span", {class: "bch"}, [...m[3].matchAll(TIPW)].map(x => h("span", {class: "ni"}, h("span", {class: "ko"}, x[1].trim()), x[2]))));
 }
+/* tips in 2 balanced columns (RYU 2026-12-01, SpeakWorld v1.20.0): the two with the most similar length on the top row, then the next most
+   similar pair; with an odd count the one left over goes last and takes both columns (core design.css §21, PC only) */
+function balTips(bx){
+  const L = [...bx.children].map(el => ({el, n: el.textContent.replace(/\s+/g, " ").trim().length + 6 * el.querySelectorAll(".ni").length})), rows = [];
+  while (L.length > 1){ let a = 0, b = 1, d = 1e9;
+    for (let x = 0; x < L.length; x++) for (let y = x + 1; y < L.length; y++){ const k = Math.abs(L[x].n - L[y].n); if (k < d){ d = k; a = x; b = y; } }
+    rows.push([L[a], L[b]]); L.splice(b, 1); L.splice(a, 1); }
+  rows.forEach(r => r.forEach(o => bx.appendChild(o.el)));
+  if (L.length){ L[0].el.classList.add("sp2"); bx.appendChild(L[0].el); }
+  bx.classList.add("bal"); return bx;
+}
 let TIPOPEN = false;   // phone tips folded until opened (v2.72)
 function drawBand(b){
   const r = IDX[byCode.get(S.code)];
@@ -185,7 +196,7 @@ function drawBand(b){
       /* phone: tips fold behind a button under the picture so the first sentence shows sooner (like KoJey v1.19.19/21, RYU 2026-11-26, v2.72) */
       b && b.tp && b.tp.length ? h("button", {class: "tiptog", type: "button", "aria-expanded": String(TIPOPEN), onclick: ev => { TIPOPEN = !TIPOPEN; $("band").classList.toggle("tipopen", TIPOPEN); ev.currentTarget.setAttribute("aria-expanded", String(TIPOPEN)); }},
         "ເຄັດລັບ ", h("span", {class: "ko"}, "팁 " + b.tp.length), h("i", {"aria-hidden": "true"}, "▾")) : null,
-      b && b.tp && b.tp.length ? h("div", {class: "tipbox"}, b.tp.map(t => tipP(t[1] || t[0]))) : null].filter(Boolean);
+      b && b.tp && b.tp.length ? balTips(h("div", {class: "tipbox"}, b.tp.map(t => tipP(t[1] || t[0])))) : null].filter(Boolean);
   $("band").classList.toggle("tipopen", TIPOPEN);
   /* one picture per sub-group left of the intro (RYU 2026-11-24, v2.55) */
   const sp = (window.KO_SUBPIC || {})[S.code.split("-").slice(0, 2).join("-")];
