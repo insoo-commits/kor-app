@@ -812,7 +812,7 @@ $("rateSel").addEventListener("change", ev => { S.rate = ev.target.value; save()
   let isMin = false; try { isMin = localStorage.getItem(KEY) === "min"; } catch (e) {}
   function setMin(v){ isMin = v; try { if (v) localStorage.setItem(KEY, "min"); else localStorage.removeItem(KEY); } catch (e) {} upd(); }
   function upd(){
-    H.classList.toggle("dkon", !PCF.matches);
+    H.classList.toggle("dkon", true);   // v3.53.0: PC too (RYU 2026-12-02)
     const play = !!P.mode, cr = $("ctlrep");
     dock.classList.toggle("play", play); dock.classList.toggle("min", isMin);
     dock.classList.toggle("noplay", !cr || cr.hidden || !cr.querySelector(".wrepB"));
