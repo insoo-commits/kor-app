@@ -84,7 +84,8 @@ html.introwait,html.introwait body{background:#0C1F4A!important}
 #intro .cta{display:flex;gap:10px;flex-wrap:wrap}
 #intro .btn{border:0;border-radius:14px;padding:14px 20px;font-weight:700;font-size:1em;display:inline-flex;align-items:center;justify-content:center;gap:10px;line-height:1.25}
 #intro .btn .ko{font-weight:600;opacity:.85;font-size:.85em}
-#intro .btn.pri{background:var(--red);color:#fff;box-shadow:0 6px 18px rgba(216,52,62,.35)}
+/* RYU 2026-12-02 (A안): start buttons one yellow in all apps (= JeyCampus, SpeakWorld) */
+#intro .btn.pri{background:#F2B200;color:#1A1400;box-shadow:0 6px 18px rgba(242,178,0,.35)}
 #intro .btn.sec{background:var(--tint);color:var(--blue)}
 #intro .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
 #intro .btn svg{width:18px;height:18px}
@@ -133,7 +134,7 @@ html.introwait,html.introwait body{background:#0C1F4A!important}
 #intro .dl .tx b{display:block;font-size:.92em}
 #intro .dl .tx small{color:var(--mm);font-size:.78em;display:block}
 #intro .dl .go{border:0;border-radius:10px;padding:8px 12px;font-weight:700;font-size:.82em;background:var(--blue2);color:#fff;flex:none;white-space:nowrap}
-#intro .dl .go.y{background:var(--red);color:#fff}
+#intro .dl .go.y{background:#F2B200;color:#1A1400}
 #intro .qrbox{background:#fff;border-radius:16px;padding:12px;display:inline-grid;place-items:center}
 #intro .qrbox canvas,#intro .qrbox img{display:block;width:132px!important;height:132px!important}
 #intro .addr{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:6px 6px 6px 12px;font-family:var(--display);font-size:.9em}
