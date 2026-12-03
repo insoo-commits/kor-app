@@ -62,7 +62,6 @@ function isDark(){ const th = theme(); if (th === "dark") return true; if (th ==
 function devOf(){ const w = window.innerWidth; return w < 700 ? "phone" : w < 1100 ? "pad" : "pc"; }
 
 function heroCopy(){ return `
-  <span class="badge"><img src="icon-192.png" alt="">PhasaKAO</span>
   <h1 class="ko">한국어 배우기</h1>
   <p class="losub">${esc(x.losub)}</p>
   <p class="lead">${esc(x.lead)}</p>
@@ -112,15 +111,18 @@ function downloads(dev){ const ios = (dev === "phone" && os.phone === "ios") || 
   </div>`; }
 function addr(){ return `<div class="addr">${URL_APP}<button type="button" data-act="copy">${esc(x.copy)}</button></div>`; }
 function foot(pic){ return `<div class="foot">${pic ? `<img src="img/ele/try.webp" alt="">` : ""}<div><b>PhasaKAO</b> · 한국어 배우기<div>${esc(x.foot)}</div><div>${URL_APP} · ${esc(PK.ver)} · Copyleft</div></div></div>`; }
-function cta(){ return `<button type="button" class="btn pri" data-act="start">${esc(x.start)} <span class="ko">${KO.start}</span> ${ICON.arrow}</button>`; }
+/* v3.67.0 RYU 2026-12-03 (= SpeakWorld v1.49.1): start buttons = the phone's pill, play dot + label */
+function cta(){ return `<button type="button" class="btn pri pill" data-act="start"><span class="bp">${ICON.play}</span><span>${esc(x.start)} <span class="ko">${KO.start}</span></span></button>`; }
 /* RYU 2026-12-03 (mockup C, as SpeakWorld v1.47.0): the phone bottom start button = floating pill with a play dot */
 function ctaP(){ return `<button type="button" class="btn pri" data-act="start"><span class="bp">${ICON.play}</span><span>${esc(x.start)} <span class="ko">${KO.start}</span></span></button>`; }
 function howBtn(cls){ return `<button type="button" class="btn ${cls}" data-act="how">${esc(x.how)} <span class="ko">${KO.how}</span></button>`; }
 
+/* v3.67.0 RYU 2026-12-03 (= SpeakWorld v1.50.x): the top = one band (.tband, frosted glass in the deep colour, core design §44);
+   no badge above the title (the band already shows the name) */
 /* ---- the three layouts ---- */
 function phone(){ return `
  <div class="hero"><img class="bg" src="img/kr/gyeongbokgung.jpg" alt="">
-  <div class="top">${brand()}${free(false)}</div>
+  <div class="tband"><div class="top">${brand()}${free(false)}</div></div>
   <div class="copy">${heroCopy()}</div></div>
  <div class="sec">${step(1, "s1")}${pass(false)}</div>
  <div class="sec">${step(2, "s2", "s2n")}${how3()}</div>
@@ -132,7 +134,7 @@ function phone(){ return `
  <div class="sticky">${ctaP()}</div>`; }
 function pad(){ return `
  <div class="hero"><img class="bg" src="img/intro/jeonju.jpg" alt="">
-  <div class="top">${brand()}${free(true)}</div>
+  <div class="tband"><div class="top">${brand()}<span class="nr">${free(false)}${cta()}</span></div></div>
   <div class="copy">${heroCopy()}</div></div>
  <div class="wrap">
   <div class="duo">
@@ -149,7 +151,7 @@ function pad(){ return `
  <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>`; }
 function pc(){ return `
  <div class="hero"><img class="bg" src="img/intro/gyeongbokgung.jpg" alt=""><span class="glow2"></span>
-  <div class="nav">${brand()}${[0, 5, 7, 9].map(i => `<a href="#" data-area="${MENUS[i][0]}">${esc(MENUS[i][3])}</a>`).join("")}<span class="sp"></span>${free(true)}${cta()}</div>
+  <div class="tband"><div class="nav">${brand()}<span class="nm">${[0, 5, 7, 9].map(i => `<a href="#" data-area="${MENUS[i][0]}">${esc(MENUS[i][3])}</a>`).join("")}</span><span class="nr">${free(false)}${cta()}</span></div></div>
   <div class="hgrid">
    <div class="copy">${heroCopy()}<div class="cta">${cta()}${howBtn("ghost")}</div>
     <div class="strip"><img src="img/kr/seoul.jpg" alt="서울"><img src="img/kr/jeonju.jpg" alt="전주 한옥마을"><img src="img/kr/busan.jpg" alt="부산"></div></div>
