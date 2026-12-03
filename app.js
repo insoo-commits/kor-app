@@ -183,7 +183,7 @@ function lhPost(b){
   window.MINE = {day: day, addDay: addDay, streak: streak, fresh: fresh, prog: prog, next: next, quiz: quiz};
 })();
 
-/* core play v1.6 (master: kor-app src/core/play.js). Shared by PhasaKAO and JeyCampus (PhasaLAO keeps its own player:
+/* core play v1.7 (master: kor-app src/core/play.js). Shared by PhasaKAO and JeyCampus (PhasaLAO keeps its own player:
    it fills the pauses with silent clips so the lock screen keeps playing, and counts repeats in another way). Edit only this
    master, raise the version, then run  node tools/core-copy.js ../kor-app-en.
    Playback (RYU's rules; 2026-11-28 moved here unchanged from PhasaKAO app.js, JeyCampus had the same code):
@@ -195,6 +195,8 @@ function lhPost(b){
    also comes to the middle of the visible space, the same place the list plays use · ← → line before / after · pause · lock-screen buttons.
    v1.6 (RYU 2026-12-03, as SpeakWorld v1.51.0): a new 횟수 works at once while playing, like the speed (the count is read
    again before every repeat, so the line now playing follows it too).
+   v1.7 (RYU 2026-12-04, as SpeakWorld v1.51.1): after the iPhone mic (or a call, Siri) stops the sound, the player starts it again;
+   if it cannot, it shows the resume button so one tap brings the sound back (no more playing on in silence).
    The app gives once:  const PL = makePlay({$, h, ico, T, S, IDX, byCode, AP, lg, ordParts, loadArea, areaOf, drawAll, save,
    snapLater, flipCard, log})  and takes the functions it uses from PL (P, playSingle, playBundle, stopPlay …).
    Kept in the app: the audio pack (AP), flipCard (the card look),
@@ -222,9 +224,9 @@ window.makePlay = function(A){
     return new Promise(res => {
       const t = lao ? cleanLo(text) : cleanKo(text);
       if (!t) return res();
-      let fin = false; const end = () => { if (!fin){ fin = true; if (CUR_END === end) CUR_END = null; res(); } };
+      let fin = false; const end = () => { if (!fin){ fin = true; CLIP = false; if (CUR_END === end) CUR_END = null; res(); } };
       CUR_END = end;   // quiet() ends the piece at once, so a pause does not leave it hanging until the safety timer (RYU 2026-11-16 resume bug)
-      const tts = () => {
+      const tts = () => { CLIP = false;
         if (!synth || (lao && !loVoice)) return end();
         const u = new SpeechSynthesisUtterance(t);
         if (lao){ u.lang = loVoice.lang; u.voice = loVoice; } else { u.lang = "ko-KR"; if (koVoice) u.voice = koVoice; }
@@ -237,7 +239,7 @@ window.makePlay = function(A){
         if (fin) return; if (!url) return tts();
         try {
           AEL.onended = end; AEL.onerror = () => { if (!fin) tts(); };
-          AEL.src = url; AEL.playbackRate = +S.rate || 1;
+          AEL.src = url; AEL.playbackRate = +S.rate || 1; CLIP = true;
           const pr = AEL.play(); if (pr && pr.catch) pr.catch(() => { if (!fin) tts(); });
           setTimeout(end, 8000 + t.length * 600);
         } catch (e) { tts(); }
@@ -250,7 +252,16 @@ window.makePlay = function(A){
       AP.url(key).then(go, () => go(null));
     });
   }
-  let CUR_END = null;
+  let CUR_END = null, CLIP = false;
+  /* v1.7: every second while a clip plays: stopped half-way by the system (not ended), or the volume route (core vol) stopped →
+     wake it and play on; if it does not start within about 2 s, pause so the resume button shows */
+  { let bad = 0; setInterval(() => {
+      if (!P.mode || P.paused || document.hidden || !AEL || !CLIP){ bad = 0; return; }
+      const stuck = AEL.paused && !AEL.ended && !!AEL.src, ok = !window.AVOL || !AVOL.ok || AVOL.ok();
+      if (!stuck && ok){ bad = 0; return; }
+      if (++bad === 2){ try { if (window.AVOL && AVOL.wake) AVOL.wake(); } catch (e) {} if (stuck) try { const pr = AEL.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {} }
+      else if (bad >= 4){ bad = 0; togglePause(); }
+    }, 1000); }
   const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
   function quiet(){ if (synth) try { synth.cancel(); } catch (e) {} if (AEL) try { AEL.onended = AEL.onerror = null; AEL.pause(); } catch (e) {} const f = CUR_END; CUR_END = null; if (f) f(); }
   const gap = ms => new Promise(r => setTimeout(r, ms));
@@ -858,7 +869,7 @@ var SV = (() => {
   var q = $("stickQ"); if (q) q.addEventListener("click", function(e){ if (C.stop) e.stopPropagation(); window.scrollTo(0, 0); $("q").focus(); });
 })();
 
-/* core vol v1.1 (master: kor-app src/core/vol.js). Shared by PhasaKAO, JeyCampus, PhasaLAO.
+/* core vol v1.2 (master: kor-app src/core/vol.js). Shared by PhasaKAO, JeyCampus, PhasaLAO.
    Edit only this master, raise the version, then run  node tools/core-copy.js  to copy it to the other apps.
    Per-app values come from window.APPCFG (src/app-config.js, loaded first): APPCFG.vol.sub = the small second label.
    No app names, labels, keys or colours are written here (the slider colour is the app's own CSS). */
@@ -884,7 +895,9 @@ var SV = (() => {
   function ensureCtx(){
     if (ctx) return ctx;
     try { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
-      ctx = new C(); gain = ctx.createGain(); gain.gain.value = V; gain.connect(ctx.destination); } catch (e) { ctx = null; }
+      ctx = new C(); gain = ctx.createGain(); gain.gain.value = V; gain.connect(ctx.destination);
+      /* v1.2: the iPhone mic, a call or Siri stops Web Audio ("interrupted"); start it again as soon as that ends */
+      ctx.onstatechange = function(){ if (ctx.state !== "running" && !document.hidden) setTimeout(wake, 300); }; } catch (e) { ctx = null; }
     return ctx;
   }
   function wake(){ session(); try { if (ctx && ctx.state !== "running") ctx.resume(); } catch (e) {} }
@@ -906,9 +919,16 @@ var SV = (() => {
     if (speak0) ss.speak = function(u){ try { if (u && !u._av){ u._av = 1; u.volume = (u.volume == null ? 1 : u.volume) * V; } } catch (e) {} return speak0.apply(ss, arguments); };
   } catch (e) {}
   ["touchend", "click", "keydown"].forEach(function(n){ document.addEventListener(n, wake, true); });
-  document.addEventListener("visibilitychange", function(){ if (!document.hidden) wake(); });
+  /* v1.2 (RYU 2026-12-04, iPhone: after using the mic elsewhere and coming back, the app played on without sound): the mic leaves
+     the phone in record mode, so on coming back the session is set again (auto, then playback) before waking the sound */
+  var away = false;
+  document.addEventListener("visibilitychange", function(){ if (document.hidden){ away = true; return; }
+    if (away){ away = false; try { var as = navigator.audioSession; if (as){ as.type = "auto"; as.type = "playback"; } } catch (e) {} } wake(); });
   window.AVOL = {
     get: function(){ return V; },
+    /* v1.2: ok() = false while the routed sound (level below 100%) is stopped by the system; wake() tries to start it again */
+    ok: function(){ return !ctx || !routed.length || ctx.state === "running"; },
+    wake: function(){ wake(); },
     pct: function(){ return Math.round(V * 100); },
     set: function(v){
       V = Math.max(0, Math.min(1, +v || 0));
