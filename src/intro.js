@@ -113,6 +113,8 @@ function downloads(dev){ const ios = (dev === "phone" && os.phone === "ios") || 
 function addr(){ return `<div class="addr">${URL_APP}<button type="button" data-act="copy">${esc(x.copy)}</button></div>`; }
 function foot(pic){ return `<div class="foot">${pic ? `<img src="img/ele/try.webp" alt="">` : ""}<div><b>PhasaKAO</b> · 한국어 배우기<div>${esc(x.foot)}</div><div>${URL_APP} · ${esc(PK.ver)} · Copyleft</div></div></div>`; }
 function cta(){ return `<button type="button" class="btn pri" data-act="start">${esc(x.start)} <span class="ko">${KO.start}</span> ${ICON.arrow}</button>`; }
+/* RYU 2026-12-03 (mockup C, as SpeakWorld v1.47.0): the phone bottom start button = floating pill with a play dot */
+function ctaP(){ return `<button type="button" class="btn pri" data-act="start"><span class="bp">${ICON.play}</span><span>${esc(x.start)} <span class="ko">${KO.start}</span></span></button>`; }
 function howBtn(cls){ return `<button type="button" class="btn ${cls}" data-act="how">${esc(x.how)} <span class="ko">${KO.how}</span></button>`; }
 
 /* ---- the three layouts ---- */
@@ -127,7 +129,7 @@ function phone(){ return `
   ${detectChip("phone")}<h2>${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.88em">${esc(x.itn)}</p>
   ${osTabs("phone")}${steps("phone")}${downloads("phone")}${addr()}</div>
  ${foot(true)}
- <div class="sticky">${cta()}</div>`; }
+ <div class="sticky">${ctaP()}</div>`; }
 function pad(){ return `
  <div class="hero"><img class="bg" src="img/intro/jeonju.jpg" alt="">
   <div class="top">${brand()}${free(true)}</div>
