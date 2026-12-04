@@ -93,7 +93,7 @@ function drawMine(){
     h("div", {class: "mn mn-st" + (st ? " on" : "")}, h("span", {class: "ml ko"}, "연속 학습"), h("b", null, h("span", {class: "fire", "aria-hidden": "true"}, "🔥"), String(st), h("em", null, "ມື້ຕິດຕໍ່ກັນ"))),
     h("div", {class: "mn mn-pr"}, h("span", {class: "ml ko"}, "내 진도"), h("b", null, pct + "%", h("em", null, n + " / " + L.length + " " + T.lessons)), h("div", {class: "mbar"}, h("i", {style: "width:" + bar + "%"}))),
     h("div", {class: "mn mn-td"}, h("span", {class: "ml ko"}, "오늘 공부"), h("b", null, String(td.l), h("em", null, "ບົດມື້ນີ້" + (td.q ? " · ທົດສອບ " + td.q : "")))),
-    nx ? h("button", {class: "mn mn-nx", type: "button", onclick: () => { go(nx[0]); scrollTo({top: 0, behavior: "smooth"}); }}, h("small", null, "ບົດໃໝ່ຕໍ່ໄປ ", h("span", {class: "ko"}, "다음 새 묶음")), h("span", {class: "ko"}, nx[1]), h("i", {"aria-hidden": "true"}, "→"), elePic("think", "nxele")) : null,
+    nx ? h("button", {class: "mn mn-nx", type: "button", onclick: () => { go(nx[0]); scrollTo({top: 0, behavior: "smooth"}); }}, h("small", {class: "nxt"}, "NEXT"), h("span", {class: "ko"}, nx[1]), h("i", {"aria-hidden": "true"}, "→"), elePic("think", "nxele")) : null,
     null].filter(Boolean));   // v3.27 RYU 2026-11-29: no 오답·별표 복습 (a quiz ends as a quiz; ☆ is only a mark)
 }
 /* a thin bar under each sub tab: how many of its lessons were opened (v2.67) */
