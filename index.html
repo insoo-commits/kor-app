@@ -2442,7 +2442,7 @@ html.introwait,html.introwait body{background:#0C1F4A!important}
 /* phone: the install-box buttons one step lower, so the card text beside them keeps its width */
 #intro.P .dl .go,#intro.P .addr button{font-size:var(--s-sm)}
 
-/* core design v1.61 (master: kor-app src/core/design.css). Shared by PhasaKAO and JeyCampus.
+/* core design v1.62 (master: kor-app src/core/design.css). Shared by PhasaKAO and JeyCampus.
    Edit only this master, raise the version, then run  node tools/core-copy.js  to copy it to the other apps.
    SpeakWorld's screen design of 2026-11-30 (v1.6.0–v1.11.2) ported to the two Korean apps (RYU 2026-11-30: "화면 디자인 작업한 내용을 Jay 와 KAO에 그대로 적용"):
    word card, lesson head, main top area, lower lesson sections, word-study cards, quiz, phone control row, pad menu.
@@ -3652,6 +3652,19 @@ html body #app#app#app #view :is(.line .lm,.pv .pt)>:is(.p,.m){line-height:1.45!
 html body #app#app#app #view .tip>p{line-height:1.45!important}
 html body #app#app#app #view :is(.dlg.dc,.word .exs)>.line.cl{padding-top:14px!important;padding-bottom:14px!important}
 @media (hover:hover) and (pointer:fine) and (min-width:900px){html body #app#app#app #view :is(.dlg.dc,.word .exs)>.line.cl{padding-top:12px!important;padding-bottom:12px!important}}
+/* §60 (RYU 2026-12-04, chose "mockup B"): sizes matched to SpeakWorld by ROLE. Reading / translation (--ts-body), notes and tips = SpeakWorld.
+   The Korean target headword / sentence / card word are ~15% under SpeakWorld's Lao sizes, because Hangul fills the em box
+   (headword 30 / 37.5 / 32, sentence 22 / 26.5 / 23, card word 23.8 / 35.7 / 24.75 rendered px on phone / iPad / PC). Line heights: §59. */
+#view,#band{--ts-body:18.5px;--ts-sen:22px;--ts-hw:30px}
+html.tab #view,html.tab #band{--ts-body:22.5px;--ts-sen:26.5px;--ts-hw:37.5px}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){#view,#band{--ts-body:20px;--ts-sen:23px;--ts-hw:32px}}
+html body #app#app#app #view .tip>p{font-size:calc(var(--ts-sm) / var(--tzn))!important}
+html body #app#app#app #view .wcard .fr>.k{font-size:23.8px!important;line-height:1.45!important;height:auto!important}
+html.tab body #app#app#app #view .wcard .fr>.k{font-size:35.7px!important}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){html body #app#app#app #view .wcard .fr>.k{font-size:calc(24.75px / var(--tzr))!important}}
+html body #app#app#app #view .wcard .fr>.fp{font-size:calc(var(--ts-ui) / var(--tzr))!important;line-height:1.35!important}
+html body #app#app#app #view .wcard .fr>.hn{font-size:calc(var(--ts-body) / var(--tzn))!important;line-height:1.35!important}
+html body #app#app#app #view :is(.line .lm,.pv .pt,.whb)>.k{word-break:keep-all;overflow-wrap:anywhere}   /* larger Korean lines wrap between words (반갑습니|다 → whole word); a word longer than the line still breaks */
 </style></head>
 <body>
 <script>/* home-screen start screen, src/launch.js */(function(){var INNER=function inner(img){ return '<div class="jw-mark" aria-hidden="true">한</div><div class="jw-c"><div class="jw-hi"><span class="jw-bub">안녕하세요!</span><img src="' + img + '" alt="" width="96" height="96"></div>' +
@@ -3748,8 +3761,8 @@ html body #app#app#app #view :is(.dlg.dc,.word .exs)>.line.cl{padding-top:14px!i
 (function(){var t=Date.now(),iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+" ວິ · "+s+"초)"},500);
 try{var S=JSON.parse(localStorage.getItem("kolearn-v1")||"null")||{},r=document.documentElement;if(S.theme==="light"||S.theme==="dark")r.setAttribute("data-theme",S.theme);if(S.fz)r.style.setProperty("--fz",String(S.fz));
 var h=decodeURIComponent(location.hash.replace(/^#/,""))||S.code,sn=JSON.parse(localStorage.getItem("kolearn-snap")||"null");
-if(sn&&sn.h&&sn.sig===["2026-12-04 v3.81.5",h,S.mode||"learn",innerWidth].join("|")){sn.h.forEach(function(x){var e=document.getElementById(x[0]);if(e){e.innerHTML=x[1];e.hidden=(sn.hid||[]).indexOf(x[0])>=0}});document.getElementById("app").setAttribute("data-g",sn.g);r.classList.add("snap")}}catch(e){}
-var done=0;function go(){if(done)return;done=1;["audio/index.js?v=2026-12-04%20v3.81.5","app.js?v=2026-12-04%20v3.81.5"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s)})}
+if(sn&&sn.h&&sn.sig===["2026-12-04 v3.82.0",h,S.mode||"learn",innerWidth].join("|")){sn.h.forEach(function(x){var e=document.getElementById(x[0]);if(e){e.innerHTML=x[1];e.hidden=(sn.hid||[]).indexOf(x[0])>=0}});document.getElementById("app").setAttribute("data-g",sn.g);r.classList.add("snap")}}catch(e){}
+var done=0;function go(){if(done)return;done=1;["audio/index.js?v=2026-12-04%20v3.82.0","app.js?v=2026-12-04%20v3.82.0"].forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s)})}
 requestAnimationFrame(function(){setTimeout(go,60)});setTimeout(go,400)})()</script>
 <script>/* v2.97: if the app has not started after 12 s (a file did not arrive), reload once by itself, then offer a button */(function(){setTimeout(function(){if(window.PK)return;var k="pk-reload",n=0;try{n=+sessionStorage.getItem(k)||0}catch(e){}if(n<1){try{sessionStorage.setItem(k,n+1)}catch(e){}location.reload();return}var bt=document.getElementById("boot");if(bt)bt.remove();document.documentElement.classList.remove("snap","introwait");var v=document.getElementById("view");if(v)v.innerHTML='<p class="empty">Could not load. Check the internet connection. · 불러오지 못했어요.<br><br><button type="button" onclick="try{sessionStorage.removeItem(&quot;pk-reload&quot;)}catch(e){}location.reload()" style="font:inherit;padding:10px 22px;border-radius:999px;border:0;background:#2E5AAC;color:#fff">Try again · 다시 시도</button></p>'},12000);window.addEventListener("load",function(){setTimeout(function(){if(window.PK)try{sessionStorage.removeItem("pk-reload")}catch(e){}},1000)})})()</script>
 </body></html>
