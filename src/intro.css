@@ -517,3 +517,8 @@ html body #intro#intro.P .pass .row>.seg:not(.txt){min-width:0;gap:0!important}h
 
 /* v3.84.1 (RYU 2026-12-04): iPad tip under the install steps (intro.js IPTIP) */
 #intro .iptip{margin:8px 0 0;font-size:.86em;line-height:1.5;opacity:.8}
+
+/* v3.85.1 (RYU 2026-12-05): phone — Korean headword and each sentence's first (Korean) line 10% smaller, same as JeyCampus v1.96.1 / SpeakWorld v1.73.1. */
+@media (max-width:600px){
+html body #app#app#app#app #view .whb>.k{font-size:calc(var(--ts-hw) * .9 / var(--tzr))!important}
+html body #app#app#app#app #view .line .lm>.k,html body #app#app#app#app #view .pv .pt>.k{font-size:calc(var(--ts-sen) * .9 / var(--tzr))!important}}
