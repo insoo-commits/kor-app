@@ -7,7 +7,7 @@ const fs = require("fs"), path = require("path");
 const root = __dirname, src = path.join(root, "src");
 const bundles = process.argv[2] || path.join(root, "data");
 const M = require(path.join(src, "meta.js"));
-const VER = "2026-12-04 v3.77.0";
+const VER = "2026-12-04 v3.77.1";
 const STATS_PUBLIC = /^\s*statsPublic: true,/m.test(fs.readFileSync(path.join(src, "app-config.js"), "utf8"));   // core stats (2026-11-28): the switch is in app-config.js
 const read = f => fs.readFileSync(path.join(src, f), "utf8");
 fs.mkdirSync(path.join(root, "data"), {recursive: true});
@@ -115,17 +115,7 @@ fs.writeFileSync(path.join(root, "index.html"), `<!doctype html>
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">${fs.existsSync(path.join(root, "img", "splash", "links.html")) ? fs.readFileSync(path.join(root, "img", "splash", "links.html"), "utf8").trim() : ""}
 <!-- link preview (RYU 2026-11-28) --><meta property="og:type" content="website"><meta property="og:site_name" content="PhasaKAO"><meta property="og:url" content="https://phasakao.pages.dev/"><meta property="og:title" content="PhasaKAO · 한국어 배우기"><meta property="og:description" content="ຮຽນພາສາເກົາຫຼີຕາມຫົວຂໍ້ ງ່າຍໆ ທຸກມື້ · 라오스 학습자를 위한 한국어"><meta property="og:image" content="https://phasakao.pages.dev/og.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://phasakao.pages.dev/og.jpg?v=1"><!-- /link preview -->
 <link rel="preconnect" href="https://fonts.googleapis.com">${fonts}
-<script>(function(){var n=navigator,t=n.maxTouchPoints>0||"ontouchstart" in window;if((/iPad/.test(n.userAgent)||(/Macintosh/.test(n.userAgent)&&t))||(t&&Math.min(screen.width,screen.height)>=700))document.documentElement.classList.add("tab")})()</script><script>/* v3.77.0 (RYU 2026-12-04, as SpeakWorld v1.64.0): iPad: the page stands still and the body scrolls.
-  iPadOS 26 draws its own soft blur over the top edge (clock, window buttons) of a page that scrolls as a whole; the intro has no blur
-  because it scrolls inside its own box (#intro). window.scrollY / scrollTo / scrollBy and window "scroll" listeners are pointed at the body. */
-(function(){var n=navigator,de=document.documentElement;if(!(/iPad/.test(n.userAgent)||(/Macintosh/.test(n.userAgent)&&n.maxTouchPoints>1)))return;
-de.classList.add("ipsc");var w=window,B=function(){return document.body},
-mv=function(f){return function(a,b){var e=B();if(!e)return;if(a&&typeof a==="object")e[f](a);else e[f]({left:+a||0,top:+b||0,behavior:"instant"})}};
-try{["scrollY","pageYOffset"].forEach(function(k){Object.defineProperty(w,k,{configurable:true,get:function(){var e=B();return e?e.scrollTop:0}})});
-["scrollX","pageXOffset"].forEach(function(k){Object.defineProperty(w,k,{configurable:true,get:function(){var e=B();return e?e.scrollLeft:0}})});
-w.scrollTo=w.scroll=mv("scrollTo");w.scrollBy=mv("scrollBy");
-w.addEventListener("scroll",function(e){if(e.target===B())w.dispatchEvent(new Event("scroll"))},true)}catch(e){}})()</script>
-<style>html.ipsc{height:100%;overflow:hidden}html.ipsc body{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}html.ipsc.introon body{overflow:hidden}</style><script>/* v3.49.0 (RYU 2026-12-02, as JeyCampus v1.55.0): when the intro will open, the lesson screen stays hidden (the intro's deep blue) until the intro is drawn; intro.js takes it off */(function(){try{var s=sessionStorage.getItem("pk-intro");if(s==="open"||(location.hash.length<=1&&s!=="closed"))document.documentElement.classList.add("introwait")}catch(e){}})()</script>
+<script>(function(){var n=navigator,t=n.maxTouchPoints>0||"ontouchstart" in window;if((/iPad/.test(n.userAgent)||(/Macintosh/.test(n.userAgent)&&t))||(t&&Math.min(screen.width,screen.height)>=700))document.documentElement.classList.add("tab")})()</script><script>/* v3.49.0 (RYU 2026-12-02, as JeyCampus v1.55.0): when the intro will open, the lesson screen stays hidden (the intro's deep blue) until the intro is drawn; intro.js takes it off */(function(){try{var s=sessionStorage.getItem("pk-intro");if(s==="open"||(location.hash.length<=1&&s!=="closed"))document.documentElement.classList.add("introwait")}catch(e){}})()</script>
 <style>body{margin:0}
 ${css}</style></head>
 <body>
