@@ -3360,6 +3360,10 @@ html:root body #dock .dkbar>:is(.dkgo,.dkpa):hover{outline:3px solid color-mix(i
 html body #app .word .line.cl:not(.playing):not(.now)::before{border-color:transparent!important;background:transparent!important;box-shadow:none!important}
 html body #app#app#app .word .exs .line.cl~.line.cl{border-top:1px solid var(--line)!important;padding-top:16px!important;margin-top:8px!important}
 #app #stats b,#app .mn b,#app .sub .code{font-family:"IBM Plex Sans KR",system-ui,sans-serif!important;font-variant-numeric:tabular-nums}
+/* §54 fix (RYU 2026-12-04, = SpeakWorld v1.67.1): the second speaker's name pill keeps an accent outline and accent text (the clear pill + white text hid it); 짝 문장 boxes get a sheet + line */
+html body #app#app .dlg .line.s .role{background:transparent!important;color:var(--accent)!important;border-color:color-mix(in srgb,var(--accent) 50%,transparent)!important}
+html body #app#app .dlg .line.s .role *{color:inherit!important}
+html body #app .pair .line.cl:not(.playing):not(.now){background:var(--sheet)!important;border:1px solid var(--line)!important}
 </style></head>
 <body>
 <script>/* home-screen start screen, src/launch.js */(function(){var INNER=function inner(img){ return '<div class="jw-mark" aria-hidden="true">한</div><div class="jw-c"><div class="jw-hi"><span class="jw-bub">안녕하세요!</span><img src="' + img + '" alt="" width="96" height="96"></div>' +
