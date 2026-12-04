@@ -99,7 +99,10 @@ function menus(){ const tile = (m, i) => `<button type="button" class="mt${i >= 
   return `<div class="menus" data-r="${MENUS.length % 3}"><div class="mgl">${esc(x.learn)} <span class="ko">공부</span></div>${MENUS.slice(0, LEARN).map(tile).join("")}<div class="mgl">${esc(x.live)} <span class="ko">생활</span></div>${MENUS.slice(LEARN).map((m, i) => tile(m, i + LEARN)).join("")}</div>`; }
 function osTabs(dev){ const o = dev === "phone" ? [["ios","iPhone"],["android","Android"]] : dev === "pad" ? [["ipad","iPad"],["atab","Android"]] : [["chrome","Chrome · Edge"],["safari","Mac Safari"]];
   return `<div class="otabs" role="group">${o.map(([k, l]) => `<button type="button" data-os="${dev}:${k}" class="${os[dev] === k ? "on" : ""}">${l}</button>`).join("")}</div>`; }
-function steps(dev){ const k = os[dev] === "atab" ? "android" : os[dev]; return `<ol class="steps">${x.steps[k].map(s => `<li><span>${kb(s)}</span></li>`).join("")}</ol>`; }
+function steps(dev){ const k = os[dev] === "atab" ? "android" : os[dev]; return `<ol class="steps">${x.steps[k].map(s => `<li><span>${kb(s)}</span></li>`).join("")}</ol>` + (k === "ipad" || isIPad ? IPTIP : ""); }
+/* v3.84.1 (RYU 2026-12-04, as SpeakWorld v1.71.5): on iPad the top edge of the page looks blurred (iPadOS 26 draws it; a web app cannot
+   turn it off). The iPad setting Reduce Transparency removes it completely (RYU checked), so the iPad steps end with this tip (also on a real iPad in the PC layout). */
+const IPTIP = `<p class="iptip">ຖ້າດ້ານເທິງຂອງໜ້າຈໍ iPad ເບິ່ງມົວ: Settings → Accessibility → Display & Text Size → Reduce Transparency (ເປີດ).</p>`;
 function detectChip(dev){ const name = {phone:{ios:"iPhone · Safari",android:"Android · Chrome"},pad:{ipad:"iPad · Safari",atab:"Android tablet"},pc:{chrome:"PC · Chrome/Edge",safari:"Mac · Safari"}}[dev][os[dev]];
   return `<span class="detect"><i>${dev === "pc" ? ICON.pc : ICON.phone}</i>${esc(x.det)}: <b>${name}</b></span>`; }
 function downloads(dev){ const ios = (dev === "phone" && os.phone === "ios") || (dev === "pad" && os.pad === "ipad") || (dev === "pc" && os.pc === "safari");
