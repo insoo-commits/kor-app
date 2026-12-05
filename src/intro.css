@@ -662,3 +662,14 @@ html body #intro#intro .igi svg{width:26px;height:26px}
 #intro.T .duo{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)!important}
 #intro.T .duo>.hcard2 .igh p{white-space:nowrap}
 #intro.T .pass .seg button{white-space:nowrap;padding-inline:6px!important;min-width:34px}
+
+/* top band height = SpeakWorld (phone 39 / iPad 43 / PC 54), RYU 2026-12-05 */
+html body #intro#intro .tband .brand{padding:0!important;background:none!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+html body #intro#intro .tband .brand span{white-space:nowrap}
+html body #intro#intro.D .tband{padding-top:6px;padding-bottom:6px}
+html body #intro#intro .tband .freepill{height:28px!important;min-height:0!important;padding:0 11px!important;font-size:12.5px!important}
+html body #intro#intro.P .tband .freepill{height:26px!important;padding:0 10px!important;font-size:12px!important}
+html body #intro#intro.D .tband .freepill{height:32px!important;padding:0 13px!important;font-size:14.5px!important}
+/* settings pills = SpeakWorld height */
+html body #intro#intro#intro .pass .seg{padding:3px!important}
+html body #intro#intro#intro .pass .seg button{padding-top:5px!important;padding-bottom:5px!important;line-height:1.65!important;min-height:0!important}
