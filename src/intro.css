@@ -634,3 +634,18 @@ html body #intro#intro#intro h2:not(:is(.lhd,.lcl,.langs>.sh,.passhead,.pass,.he
 html body #intro#intro#intro:not(.w) :is(h2:not(:is(.hero,.how,.board) *),.passhead .pn,.igh h3){color:var(--ttc,var(--blue))!important}
 html body #intro#intro#intro:not(.w) :is(h2:not(:is(.hero,.how,.board) *),.passhead .pn,.igh h3) :is(.kosub,small,p){color:var(--mm)!important}
 html body #intro#intro#intro:not(.w) :is(.langs>.sh h2,.lcl>.lhd h2){color:var(--ttc,var(--blue))!important}
+/* RYU 2026-12-05 ""설치됨" 폰트 확인, 하단 글씨 크기 조금 작게": ✓ 설치됨 in the body font at the small-line size; footer = card detail size, app name = item size */
+html body #intro#intro#intro .dl .go.ok{font-family:var(--ko,inherit)!important;font-size:var(--c-s)!important;font-weight:600!important;letter-spacing:0}
+html body #intro#intro#intro .foot>div,html body #intro#intro#intro .foot div div{font-size:var(--c-d)!important;line-height:1.55}
+html body #intro#intro#intro .foot b{font-size:var(--c-i)!important}
+/* RYU 2026-12-05 "제목 아이콘 & 기호" (iPad): 공부 방법 card = same band + icon as the settings card beside it; 메뉴 title with the "|" bar */
+#intro.T .duo>.hcard2{align-self:stretch}
+html body #intro#intro .hcard2 .igh h3 .kosub{font-size:var(--c-s)!important;font-weight:400;color:var(--mm)!important;margin-left:4px}
+#intro.T .wrap>.sec.tmenu{padding:0;margin:0;display:grid;gap:12px}
+#intro.T .wrap>.sec.tmenu>.sh h2{display:inline-flex;align-items:center;gap:10px;margin:0}
+#intro.T .hcard2 .how3{grid-template-columns:1fr}
+#intro.T .hcard2 .hstep{grid-template-columns:64px 1fr;text-align:left;justify-items:start;align-items:center;column-gap:12px;padding:8px 12px 8px 8px}
+#intro.T .hcard2 .hstep img{grid-row:span 2;width:60px}
+#intro.T .hcard2 .hstep .k{left:auto;right:10px;top:10px}
+#intro.T .hcard2 .hstep+.hstep::before{left:36px;top:-7px;transform:rotate(135deg)}
+html body #intro#intro#intro .igh p{font-size:var(--c-s)!important}   /* card small line = --c-s, like the language/settings cards */
