@@ -107,11 +107,17 @@ function detectChip(dev){ const name = {phone:{ios:"iPhone · Safari",android:"A
 function downloads(dev){ const ios = (dev === "phone" && os.phone === "ios") || (dev === "pad" && os.pad === "ipad") || (dev === "pc" && os.pc === "safari");
   const db = document.getElementById("dlbox"), hasAudio = !!document.getElementById("dlAll") && !(db && db.hidden);
   return `<div class="dls">
-   <div class="dl"><span class="ic"><img src="icon-192.png" alt=""></span><span class="tx"><b>${esc(x.dla)}</b><small>${esc(x.dlad)}</small></span>${standalone ? '<span class="go y">✓</span>' : `<button type="button" class="go y" data-act="${ios ? "how" : "install"}">${esc(x.inst)}</button>`}</div>
+   <div class="dl"><span class="ic"><img src="icon-192.png" alt=""></span><span class="tx"><b>${esc(x.dla)}</b><small>${esc(x.dlad)}</small></span>${standalone ? '<span class="go ok" aria-label="설치됨">✓</span>' : `<button type="button" class="go y" data-act="${ios ? "how" : "install"}">${esc(x.inst)}</button>`}</div>
    ${hasAudio ? `<div class="dl"><span class="ic">${ICON.audio}</span><span class="tx"><b>${esc(x.dlv)}</b><small>${esc(x.dlvd)}</small><small class="dlmsg" data-dlmsg></small></span><button type="button" class="go" data-act="audio">${esc(x.save)}</button></div>` : ""}
    <div class="dl"><span class="ic"><img class="pst" src="img/help/poster-lo.webp" alt=""></span><span class="tx"><b>${esc(x.dlp)}</b><small>${esc(x.dlpd)}</small></span><a class="go" href="img/help/poster-lo.webp" download="PhasaKAO-poster.webp">${esc(x.dl)}</a></div>
   </div>`; }
-function addr(){ return `<div class="addr">${URL_APP}<button type="button" data-act="copy">${esc(x.copy)}</button></div>`; }
+/* v3.92.0 RYU 2026-12-05 "설치 방법 글씨들이 산만하게 흩어진 느낌, 그룹핑" (= SpeakWorld v1.87.0): the install area = cards with the same pale
+   top band + icon box as the language/settings cards: home screen (device, OS tabs, steps) · open on your phone (PC: QR + address) ·
+   downloads (one card, rows split by hairlines; address last on phone/iPad). CSS end of intro.css. */
+function igrp(cls, ico, t, sub, body){ return `<section class="ig ${cls}"><div class="igh"><span class="igi">${ico}</span><div><h3>${t}</h3>${sub ? `<p>${sub}</p>` : ""}</div></div><div class="igb">${body}</div></section>`; }
+function instBox(dev){ const pc = dev === "pc";
+  return `<div class="inst igrid">${igrp("igs", ICON.inst, esc(x.it), "홈 화면에 설치", detectChip(dev) + osTabs(dev) + steps(dev))}${pc ? igrp("igq", ICON.phone, esc(x.qr), "휴대폰으로 열기", `<div class="qrbox"><img src="img/qr.svg" alt="QR ${URL_APP}"></div>${addr()}`) : ""}${igrp("igd", ICON.audio, esc(x.dlt), "내려받기", downloads(dev) + (pc ? "" : addr()))}</div>`; }
+function addr(){ return `<div class="addr"><span class="au">${URL_APP}</span><button type="button" data-act="copy">${esc(x.copy)}</button></div>`; }
 function foot(pic){ return `<div class="foot">${pic ? `<img src="img/ele/try.webp" alt="">` : ""}<div><b>PhasaKAO</b> · 한국어 배우기<div>${esc(x.foot)}</div><div>${URL_APP} · ${esc(PK.ver)} · Copyleft</div></div></div>`; }
 /* v3.67.0 RYU 2026-12-03 (= SpeakWorld v1.49.1): start buttons = the phone's pill, play dot + label */
 function cta(){ return `<button type="button" class="btn pri pill" data-act="start"><span class="bp">${ICON.play}</span><span>${esc(x.start)} <span class="ko">${KO.start}</span></span></button>`; }
@@ -132,9 +138,7 @@ function phone(){ return `
  <div class="sec">${step(0, "s2", "s2n")}${how3()}</div>
  <div class="sec"><div class="sh"><div><h2>${esc(x.inside)} <span class="kosub">${KO.inside}</span></h2></div></div>${menus()}</div>
  <div class="sec ihd"><div class="sh"><div><h2>ຕິດຕັ້ງ <span class="kosub">설치 방법</span></h2></div></div></div>
- <div class="inst"><img class="bg" src="img/kr/lanterns.jpg" alt="">
-  ${detectChip("phone")}<h2>${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.88em">${esc(x.itn)}</p>
-  ${osTabs("phone")}${steps("phone")}${downloads("phone")}${addr()}</div>
+ ${instBox("phone")}
  ${foot(true)}
  ${dock()}`; }
 function pad(){ return `
@@ -149,10 +153,7 @@ function pad(){ return `
   <div style="display:grid;gap:12px"><h2 style="font-size:1.25em">${esc(x.inside)} <span class="kosub">${KO.inside}</span></h2>${menus()}</div>
  </div>
  <div class="sec ihd"><div class="sh"><div><h2>ຕິດຕັ້ງ <span class="kosub">설치 방법</span></h2></div></div></div>
- <div class="inst"><img class="bg" src="img/kr/lanterns.jpg" alt="">
-  <div style="display:grid;gap:14px;align-content:start">${detectChip("pad")}<h2 style="font-size:1.4em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.9em">${esc(x.itn)}</p>${osTabs("pad")}${steps("pad")}</div>
-  <div style="display:grid;gap:12px;align-content:start"><h3 style="font-size:1em;opacity:.9">${esc(x.dlt)}</h3>${downloads("pad")}${addr()}</div>
- </div>
+ ${instBox("pad")}
  <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>
  ${dock()}`; }
 function pc(){ return `
@@ -169,11 +170,7 @@ function pc(){ return `
   <div class="gal"><img src="img/kr/gyeongbokgung.jpg" alt="경복궁"><img src="img/kr/bulguksa.jpg" alt="불국사"><img src="img/kr/hanbok.jpg" alt="한복" style="object-position:center 25%"></div>
  </div>
  <div class="sec ihd"><div class="sh"><div><h2>ຕິດຕັ້ງ <span class="kosub">설치 방법</span></h2></div></div></div>
- <div class="inst"><img class="bg" src="img/kr/lanterns.jpg" alt="">
-  <div style="display:grid;gap:14px;align-content:start">${detectChip("pc")}<h2 style="font-size:1.5em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.92em">${esc(x.itn)}</p>${osTabs("pc")}${steps("pc")}</div>
-  <div style="display:grid;gap:12px;align-content:start;justify-items:start"><h3 style="font-size:1em">${esc(x.qr)}</h3><div class="qrbox"><img src="img/qr.svg" alt="QR ${URL_APP}"></div><p style="margin:0;opacity:.85;font-size:.85em">${esc(x.qrd)}</p>${addr()}</div>
-  <div style="display:grid;gap:12px;align-content:start"><h3 style="font-size:1em;opacity:.9">${esc(x.dlt)}</h3>${downloads("pc")}</div>
- </div>
+ ${instBox("pc")}
  <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>
  ${dock()}`; }
 
