@@ -15,7 +15,7 @@ const x = {
  lead:"ຮຽນການສົນທະນາ, ຕົວອັກສອນ, ໄວຍາກອນ, ຄຳສັບ, ການຟັງ ແລະ TOPIK ດ້ວຍສຽງເກົາຫຼີ ແລະ ຄຳອະທິບາຍເປັນພາສາລາວ, ພ້ອມຊີວິດມະຫາວິທະຍາໄລ, ບ່ອນເຮັດວຽກ ແລະ ປະເທດເກົາຫຼີ.",
  st:["ບົດ","ຄຳສັບ","ປະໂຫຍກ","ຜູ້ຮຽນ"], free:"ຟຣີ",
  s1:"ຕັ້ງຄ່າການຟັງ", s1n:"ປ່ຽນໄດ້ທຸກເວລາໃນບົດຮຽນ. ແອັບຈື່ໄວ້ໃຫ້.",
- pass:"ການຕັ້ງຄ່າການຮຽນຂອງຂ້ອຍ", rep:"ຈຳນວນເທື່ອ", spd:"ຄວາມໄວ", vol:"ລະດັບສຽງ", voice:"ສຽງລາວ", voiceN:"ເກົາຫຼີ → ລາວ → ເກົາຫຼີ",
+ pass:"ການຕັ້ງຄ່າການຮຽນຂອງຂ້ອຍ", rep:"ຫຼິ້ນຊ້ຳແຕ່ລະປະໂຫຍກ", spd:"ຄວາມໄວ", vol:"ລະດັບສຽງ", voice:"ຟັງຄວາມໝາຍເປັນພາສາລາວ", voiceN:"ເກົາຫຼີ → ລາວ → ເກົາຫຼີ",
  theme:"ໜ້າຈໍ", th:["ອັດຕະໂນມັດ","ແຈ້ງ","ມືດ"], fz:"ຂະໜາດຕົວໜັງສື", listen:"ຟັງຕົວຢ່າງ",
  start:"ເລີ່ມຮຽນ", how:"ວິທີໃຊ້",
  s2:"ຮຽນແນວໃດ", s2n:"ທຸກບົດມີ 3 ຂັ້ນ.", h3:[["ຟັງ","듣기","main"],["ເວົ້າຕາມ","따라 말하기","happy"],["ທົດສອບ","퀴즈","think"]], h3k:["S","W","Q"],
@@ -32,7 +32,7 @@ const x = {
   chrome:["ໃນ Chrome ຫຼື Edge, ຄລິກໄອຄອນຕິດຕັ້ງ {inst} ຢູ່ທ້າຍແຖບທີ່ຢູ່.","ຄລິກ “Install”. PhasaKAO ຈະເປີດໃນໜ້າຕ່າງຂອງມັນເອງ ແລະ ມີທາງລັດໃນ desktop."],
   safari:["ໃນ Safari ຂອງ Mac, ເປີດເມນູ File.","ເລືອກ “Add to Dock”, ແລ້ວ “Add”."]}
 };
-const KO = {s1:"재생 설정",s2:"공부 방법",inside:"메뉴",rep:"횟수",spd:"속도",voice:"라오어 음성",theme:"화면",fz:"글자 크기",pass:"학습 설정",start:"시작하기",how:"사용법"};
+const KO = {s1:"재생 설정",s2:"공부 방법",inside:"메뉴",rep:"반복 횟수",spd:"재생 속도",voice:"라오어 음성",theme:"화면",fz:"글자 크기",pass:"학습 설정",start:"시작하기",how:"사용법"};
 const ICON = {
  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',
  stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
@@ -89,9 +89,9 @@ function pass(withCta){
    <div class="row full"><div class="rate"><div class="lab">${esc(x.spd)}<small>${KO.spd}</small></div><div class="rtrack"><input type="range" min="0.7" max="2" step="0.1" value="${rate()}" data-rate aria-label="${esc(x.spd)}"><div class="ticks" aria-hidden="true">${[0.7, 1, 1.5, 2].map(v => `<span style="left:${((v - 0.7) / 1.3 * 100).toFixed(2)}%">${v.toFixed(1)}</span>`).join("")}</div></div><output>×${(+rate()).toFixed(1)}</output></div></div>
    <div class="row full">${window.AVOL && AVOL.row ? AVOL.row(x.vol) : ""}</div>
    <div class="row"><div class="lab">${esc(x.voice)}<small>${KO.voice} · ${esc(x.voiceN)}</small></div><button type="button" class="sw${voice() ? " on" : ""}" data-voice role="switch" aria-checked="${voice()}" aria-label="${esc(x.voice)}"></button></div>
+   <div class="sample"><button type="button" class="play" data-act="sample" aria-label="${esc(x.listen)}">${playing ? ICON.stop : ICON.play}</button><div><div class="s1">${SAMPLE_KO}</div><div class="s2">${esc(SAMPLE_LO)}</div></div></div>
    <div class="row"><div class="lab">${esc(x.theme)}<small>${KO.theme}</small></div>${seg("theme", [["auto", x.th[0]], ["light", x.th[1]], ["dark", x.th[2]]], theme(), "txt")}</div>
    <div class="row"><div class="lab">${esc(x.fz)}<small>${KO.fz}</small></div>${seg("fz", [[0.9, "A−"], [1, "A"], [1.15, "A+"], [1.3, "A++"]], fz())}</div>
-   <div class="sample"><button type="button" class="play" data-act="sample" aria-label="${esc(x.listen)}">${playing ? ICON.stop : ICON.play}</button><div><div class="s1">${SAMPLE_KO}</div><div class="s2">${esc(SAMPLE_LO)}</div></div></div>
   </div>
   ${withCta ? `<div class="passcta">${cta()}</div>` : ""}
  </div>`; }
