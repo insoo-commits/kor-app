@@ -116,9 +116,11 @@ function addr(){ return `<div class="addr">${URL_APP}<button type="button" data-
 function foot(pic){ return `<div class="foot">${pic ? `<img src="img/ele/try.webp" alt="">` : ""}<div><b>PhasaKAO</b> · 한국어 배우기<div>${esc(x.foot)}</div><div>${URL_APP} · ${esc(PK.ver)} · Copyleft</div></div></div>`; }
 /* v3.67.0 RYU 2026-12-03 (= SpeakWorld v1.49.1): start buttons = the phone's pill, play dot + label */
 function cta(){ return `<button type="button" class="btn pri pill" data-act="start"><span class="bp">${ICON.play}</span><span>${esc(x.start)} <span class="ko">${KO.start}</span></span></button>`; }
-/* RYU 2026-12-03 (mockup C, as SpeakWorld v1.47.0): the phone bottom start button = floating pill with a play dot */
-function ctaP(){ return `<button type="button" class="btn pri" data-act="start"><span class="bp">${ICON.play}</span><span>${esc(x.start)} <span class="ko">${KO.start}</span></span></button>`; }
-function howBtn(cls){ return `<button type="button" class="btn ${cls}" data-act="how">${esc(x.how)} <span class="ko">${KO.how}</span></button>`; }
+/* v3.88.0 RYU 2026-12-05 (= SpeakWorld v1.83.0, mockup B): 사용법 + start in one floating capsule pinned to the screen bottom (core design §72);
+   the copies inside the page are gone, the top band keeps its start button. Installed app: start only. */
+function dock(){ const how = standalone ? "" : `<button type="button" class="btn dhow" data-act="how">${DOCK_IC}<span>${esc(x.how)} <span class="ko">${KO.how}</span></span></button>`;
+  return `<div class="dock"><div class="dk-in">${how}<button type="button" class="btn pri dgo" data-act="start"><span class="bp">${ICON.play}</span><span>${esc(x.start)} <span class="ko">${KO.start}</span></span></button></div></div>`; }
+const DOCK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 
 /* v3.67.0 RYU 2026-12-03 (= SpeakWorld v1.50.x): the top = one band (.tband, frosted glass in the deep colour, core design §44);
    no badge above the title (the band already shows the name) */
@@ -134,7 +136,7 @@ function phone(){ return `
   ${detectChip("phone")}<h2>${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.88em">${esc(x.itn)}</p>
   ${osTabs("phone")}${steps("phone")}${downloads("phone")}${addr()}</div>
  ${foot(true)}
- <div class="sticky">${ctaP()}</div>`; }
+ ${dock()}`; }
 function pad(){ return `
  <div class="hero"><img class="bg" src="img/intro/jeonju.jpg" alt="">
   <div class="tband"><div class="top">${brand()}<span class="nr">${free(false)}${cta()}</span></div></div>
@@ -144,21 +146,21 @@ function pad(){ return `
    <div class="lcard">${step(0, "s2", "s2n")}${how3()}</div>
    ${pass(false)}
   </div>
-  <div class="ctarow" style="margin-top:-8px">${howBtn("sec")}${cta()}</div>
   <div style="display:grid;gap:12px"><h2 style="font-size:1.25em">${esc(x.inside)} <span class="kosub">${KO.inside}</span></h2>${menus()}</div>
  </div>
  <div class="inst"><img class="bg" src="img/kr/lanterns.jpg" alt="">
   <div style="display:grid;gap:14px;align-content:start">${detectChip("pad")}<h2 style="font-size:1.4em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.9em">${esc(x.itn)}</p>${osTabs("pad")}${steps("pad")}</div>
   <div style="display:grid;gap:12px;align-content:start"><h3 style="font-size:1em;opacity:.9">${esc(x.dlt)}</h3>${downloads("pad")}${addr()}</div>
  </div>
- <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>`; }
+ <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>
+ ${dock()}`; }
 function pc(){ return `
  <div class="hero"><img class="bg" src="img/intro/gyeongbokgung.jpg" alt=""><span class="glow2"></span>
   <div class="tband"><div class="nav">${brand()}<span class="nm">${[0, 5, 7, 9].map(i => `<a href="#" data-area="${MENUS[i][0]}">${esc(MENUS[i][3])}</a>`).join("")}</span><span class="nr">${free(false)}${cta()}</span></div></div>
   <div class="hgrid">
-   <div class="copy">${heroCopy()}<div class="cta">${cta()}${howBtn("ghost")}</div>
+   <div class="copy">${heroCopy()}
     <div class="strip"><img src="img/kr/seoul.jpg" alt="서울"><img src="img/kr/jeonju.jpg" alt="전주 한옥마을"><img src="img/kr/busan.jpg" alt="부산"></div></div>
-   <div class="passwrap"><img class="elep" src="img/ele/main.webp" alt="">${pass(true)}</div>
+   <div class="passwrap"><img class="elep" src="img/ele/main.webp" alt="">${pass(false)}</div>
   </div></div>
  <div class="band">
   <div class="hblk" style="display:grid;gap:12px;align-content:start"><h2>${esc(x.s2)} <span class="kosub">${KO.s2}</span></h2>${how3()}</div>
@@ -170,7 +172,8 @@ function pc(){ return `
   <div style="display:grid;gap:12px;align-content:start;justify-items:start"><h3 style="font-size:1em">${esc(x.qr)}</h3><div class="qrbox"><img src="img/qr.svg" alt="QR ${URL_APP}"></div><p style="margin:0;opacity:.85;font-size:.85em">${esc(x.qrd)}</p>${addr()}</div>
   <div style="display:grid;gap:12px;align-content:start"><h3 style="font-size:1em;opacity:.9">${esc(x.dlt)}</h3>${downloads("pc")}</div>
  </div>
- <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>`; }
+ <div class="frow">${foot(false)}<img src="img/ele/happy.webp" alt="" class="frpic"></div>
+ ${dock()}`; }
 
 /* ---- show, redraw, close ---- */
 let box = null, curDev = null;
