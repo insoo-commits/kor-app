@@ -658,3 +658,7 @@ html body #intro#intro#intro .igh p{font-size:var(--c-s)!important}   /* card sm
 /* RYU 2026-12-05 "아이콘 크기 차이가 큼": every card icon box the same size as the settings gear box (50×56, icon 26) */
 html body #intro#intro .igi{width:50px;height:56px;border-radius:12px}
 html body #intro#intro .igi svg{width:26px;height:26px}
+/* RYU 2026-12-05 "KAO 도 아이콘 크기 확인, 좌측 폭 늘리기" (iPad, = HotelEng v2.3.1): 공부 방법 card wider, settings pills stay on one line */
+#intro.T .duo{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)!important}
+#intro.T .duo>.hcard2 .igh p{white-space:nowrap}
+#intro.T .pass .seg button{white-space:nowrap;padding-inline:6px!important;min-width:34px}
