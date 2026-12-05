@@ -231,6 +231,40 @@ html.introwait,html.introwait body{background:#0C1F4A!important}
 #intro .ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
 #intro .rate{align-items:flex-start}
 #intro .rate output{padding-top:2px}
+/* v3.94.0 (RYU 2026-12-05 "KAO 를 jey 모습으로"): learning setup card copied from JeyCampus intro.css — one label column, full-width choice rows, dark slider track */
+#intro .pass{--labw:6.4em}
+#intro .row{grid-template-columns:var(--labw) minmax(0,1fr)}
+#intro .row .lab{font-size:.95em}
+#intro .row>.seg{display:flex;width:100%}
+#intro .row>.seg button{flex:1;padding:7px 4px}
+#intro .seg{border-radius:12px;padding:4px;gap:4px;background:var(--tint)}
+#intro .seg button{border:1.5px solid transparent;border-radius:9px}
+#intro .seg button.on{background:color-mix(in srgb,var(--blue2) 22%,var(--ms));border-color:var(--blue);color:var(--deep);box-shadow:none}
+#intro.m.dk .seg button.on{background:color-mix(in srgb,var(--blue2) 35%,var(--ms));border-color:var(--blue2);color:#fff}
+#intro .row .sw{justify-self:end}
+#intro .row:has(.sw){grid-template-columns:minmax(0,1fr) auto}
+#intro .rate .lab{flex:0 0 var(--labw)}
+#intro .rate input[type=range]{-webkit-appearance:none;appearance:none;height:22px;background:none}
+#intro .rate input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:99px;background:var(--mi);opacity:.9}
+#intro .rate input[type=range]::-moz-range-track{height:7px;border-radius:99px;background:var(--mi)}
+#intro .rate input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-6.5px;border-radius:50%;background:var(--blue2);border:3px solid var(--ms);box-shadow:0 1px 4px rgba(0,30,70,.35)}
+#intro .rate input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--blue2);border:3px solid var(--ms)}
+#intro .sample{border-radius:16px;padding:14px}
+#intro .sample .play{width:46px;height:46px}
+#intro.D .pass,#intro.T .pass{--labw:7.6em}
+#intro .passbody{padding:10px 16px 14px;gap:8px}
+#intro .row{border-bottom:0;padding:6px 0}
+#intro .row+.row{border-top:1px dashed var(--ml);padding-top:12px}
+#intro .sample{margin:4px 0 4px}
+#intro .sample+.row{border-top:0}
+#intro .ticks span::before{content:"";position:absolute;left:50%;top:-5px;width:1px;height:4px;background:var(--mm);opacity:.6}
+#intro .rate output{min-width:3.8em;flex:none}
+#intro.P .passbody{padding-top:6px;padding-bottom:8px}
+#intro.P .passbody .row{padding-top:4px;padding-bottom:4px}
+#intro.P .passbody .sample{margin:2px 0;padding:10px 12px}
+#intro .row>.seg.txt button{flex:1 1 auto;white-space:nowrap}
+#intro.D .pass{--labw:8.4em}
+html body #intro#intro:is(.D,.T) .pass .row>.seg:not(.txt){min-width:0}html body #intro#intro:is(.D,.T) .pass .row>.seg:not(.txt)>button{min-width:0!important;padding-left:2px!important;padding-right:2px!important}
 /* the way back from the app: a button under the theme row */
 #app .introline{text-align:center;margin:8px 0 0}
 #intro .brand{flex-direction:row;gap:10px;min-width:0}
