@@ -423,7 +423,7 @@ function wbBook(){
       byCode.has(r.code) ? h("button", {class: "wbgo ko", type: "button", title: IDX[byCode.get(r.code)][1], onclick: () => go(r.code)}, ...ordTag(r.code)) : null,
       h("button", {class: "wbdel", type: "button", "aria-label": "ເອົາອອກຈາກລາຍການ 목록에서 빼기", title: "ເອົາອອກ 빼기", onclick: () => wbDel(r.k)}, "✕")))),
     h("p", {class: "wbhint"}, "ຄຳທີ່ຕອບຜິດໃນແບບທົດສອບ ແລະ ຄຳທີ່ກົດ ☆ ໃນໜ້າ ຄຳສັບ. ຕອບຖືກໃນການທວນຄືນ ຄຳນັ້ນຈະອອກຈາກລາຍການຜິດ. ກົດ ✕ ເພື່ອເອົາອອກ.",
-      h("br"), h("span", {class: "ko"}, "퀴즈에서 틀린 단어와 단어공부에서 ☆를 누른 단어예요. 복습에서 맞히면 틀린 목록에서 빠지고, ✕로 하나씩 뺄 수 있어요.")));
+      h("br"), h("span", {class: "ko"}, "퀴즈에서 틀린 단어와 단어카드에서 ☆를 누른 단어예요. 복습에서 맞히면 틀린 목록에서 빠지고, ✕로 하나씩 뺄 수 있어요.")));
   d.open = WBOPEN; d.addEventListener("toggle", () => { WBOPEN = d.open; });
   return d;
 }
