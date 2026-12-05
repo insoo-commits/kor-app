@@ -2575,6 +2575,12 @@ html body #intro#intro .igb .dl .go.ok{font-size:calc(var(--c-s) * 1.2)!importan
 /* RYU 2026-12-05 "선택항목을 둥근네모에서 알약으로": settings choices (반복, 화면, 글자 크기) = pills, track and chosen one */
 html body #intro#intro#intro .pass .seg,html body #intro#intro#intro .pass .seg button{border-radius:999px!important}
 html body #intro#intro.m.dk .dl .go.y{background:var(--blue2)!important}
+/* RYU 2026-12-05 consistency: every "| section title" (공부 방법, 메뉴, 소개 영상, 설치 방법) the same size in all four apps — phone 23 / kosub 17, iPad and PC 25 / 18.5 (× text size) */
+#intro{--s-h:calc(23px * var(--fz,1));--s-k:calc(17px * var(--fz,1))}
+#intro.T{--s-h:calc(25px * var(--fz,1));--s-k:calc(18.5px * var(--fz,1))}
+#intro.D{--s-h:calc(25px / 1.1 * var(--fz,1));--s-k:calc(18.5px / 1.1 * var(--fz,1))}
+html body #intro#intro#intro h2:not(:is(.lhd,.lcl,.langs>.sh,.passhead,.pass,.hero,.how,.board) *){font-size:var(--s-h)!important}
+html body #intro#intro#intro h2:not(:is(.lhd,.lcl,.langs>.sh,.passhead,.pass,.hero,.how,.board) *) .kosub{font-size:var(--s-k)!important}
 
 /* core design v1.78 (master: kor-app src/core/design.css). Shared by PhasaKAO and JeyCampus.
    Edit only this master, raise the version, then run  node tools/core-copy.js  to copy it to the other apps.
