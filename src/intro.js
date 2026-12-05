@@ -80,7 +80,7 @@ function step(n, k, note){ return `<div class="sh">${n ? `<span class="n">${n}</
 function seg(name, opts, cur, cls){ return `<div class="seg${cls ? " " + cls : ""}" role="group">${opts.map(([v, l]) => `<button type="button" data-${name}="${v}" class="${String(v) === String(cur) ? "on" : ""}" aria-pressed="${String(v) === String(cur)}">${esc(l)}</button>`).join("")}</div>`; }
 function pass(withCta){
   return `<div class="pass">
-  <div class="passhead"><span class="ph"><img src="img/ele/main.webp" alt=""></span><div><div class="pt">PHASAKAO PASS</div><div class="pn">${esc(x.pass)}<small>${KO.pass}</small></div></div><div class="pid">LAO · 한국어<br>${new Date().getFullYear()}</div></div>
+  <div class="passhead"><span class="ph pgear" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><div><div class="pn">${esc(x.pass)}<small>${KO.pass}</small></div></div><div class="pid">LAO · 한국어<br>${new Date().getFullYear()}</div></div>
   <div class="scarf"></div>
   <div class="passbody">
    <div class="row"><div class="lab">${esc(x.rep)}<small>${KO.rep}</small></div>${seg("rep", [1,2,3,4,5,0].map(n => [n, n ? n + "×" : "∞"]), rep())}</div>
@@ -92,7 +92,6 @@ function pass(withCta){
    <div class="sample"><button type="button" class="play" data-act="sample" aria-label="${esc(x.listen)}">${playing ? ICON.stop : ICON.play}</button><div><div class="s1">${SAMPLE_KO}</div><div class="s2">${esc(SAMPLE_LO)}</div></div></div>
   </div>
   ${withCta ? `<div class="passcta">${cta()}</div>` : ""}
-  <div class="passfoot">${esc(x.s1n)}</div>
  </div>`; }
 function how3(){ return `<div class="how3">${x.h3.map((h, i) => `<div class="hstep"><span class="k">${x.h3k[i]}</span><img src="img/ele/${h[2]}.webp" alt=""><b>${esc(h[0])}</b><small>${h[1]}</small></div>`).join("")}</div>`; }
 function menus(){ const tile = (m, i) => `<button type="button" class="mt${i >= LEARN ? " live" : ""}" data-area="${m[0]}"><span class="g"${m[1].length > 3 ? ' style="font-size:.6em"' : ""}>${m[1]}</span><span class="t"><b>${esc(m[3])}</b><small>${m[2]}</small></span></button>`;
@@ -129,9 +128,10 @@ function phone(){ return `
  <div class="hero"><img class="bg" src="img/kr/gyeongbokgung.jpg" alt="">
   <div class="tband"><div class="top">${brand()}${free(false)}</div></div>
   <div class="copy">${heroCopy()}</div></div>
- <div class="sec">${step(1, "s1")}${pass(false)}</div>
- <div class="sec">${step(2, "s2", "s2n")}${how3()}</div>
+ <div class="sec">${pass(false)}</div>
+ <div class="sec">${step(0, "s2", "s2n")}${how3()}</div>
  <div class="sec"><div class="sh"><div><h2>${esc(x.inside)} <span class="kosub">${KO.inside}</span></h2></div></div>${menus()}</div>
+ <div class="sec ihd"><div class="sh"><div><h2>ຕິດຕັ້ງ <span class="kosub">설치 방법</span></h2></div></div></div>
  <div class="inst"><img class="bg" src="img/kr/lanterns.jpg" alt="">
   ${detectChip("phone")}<h2>${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.88em">${esc(x.itn)}</p>
   ${osTabs("phone")}${steps("phone")}${downloads("phone")}${addr()}</div>
@@ -148,6 +148,7 @@ function pad(){ return `
   </div>
   <div style="display:grid;gap:12px"><h2 style="font-size:1.25em">${esc(x.inside)} <span class="kosub">${KO.inside}</span></h2>${menus()}</div>
  </div>
+ <div class="sec ihd"><div class="sh"><div><h2>ຕິດຕັ້ງ <span class="kosub">설치 방법</span></h2></div></div></div>
  <div class="inst"><img class="bg" src="img/kr/lanterns.jpg" alt="">
   <div style="display:grid;gap:14px;align-content:start">${detectChip("pad")}<h2 style="font-size:1.4em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.9em">${esc(x.itn)}</p>${osTabs("pad")}${steps("pad")}</div>
   <div style="display:grid;gap:12px;align-content:start"><h3 style="font-size:1em;opacity:.9">${esc(x.dlt)}</h3>${downloads("pad")}${addr()}</div>
@@ -167,6 +168,7 @@ function pc(){ return `
   <div><h2 style="margin-bottom:12px">${esc(x.inside)} <span class="kosub">${KO.inside}</span></h2>${menus()}</div>
   <div class="gal"><img src="img/kr/gyeongbokgung.jpg" alt="경복궁"><img src="img/kr/bulguksa.jpg" alt="불국사"><img src="img/kr/hanbok.jpg" alt="한복" style="object-position:center 25%"></div>
  </div>
+ <div class="sec ihd"><div class="sh"><div><h2>ຕິດຕັ້ງ <span class="kosub">설치 방법</span></h2></div></div></div>
  <div class="inst"><img class="bg" src="img/kr/lanterns.jpg" alt="">
   <div style="display:grid;gap:14px;align-content:start">${detectChip("pc")}<h2 style="font-size:1.5em">${esc(x.it)}</h2><p style="margin:0;opacity:.85;font-size:.92em">${esc(x.itn)}</p>${osTabs("pc")}${steps("pc")}</div>
   <div style="display:grid;gap:12px;align-content:start;justify-items:start"><h3 style="font-size:1em">${esc(x.qr)}</h3><div class="qrbox"><img src="img/qr.svg" alt="QR ${URL_APP}"></div><p style="margin:0;opacity:.85;font-size:.85em">${esc(x.qrd)}</p>${addr()}</div>

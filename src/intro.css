@@ -522,3 +522,46 @@ html body #intro#intro.P .pass .row>.seg:not(.txt){min-width:0;gap:0!important}h
 @media (max-width:600px){
 html body #app#app#app#app #view .whb>.k{font-size:calc(var(--ts-hw) * .9 / var(--tzr))!important}
 html body #app#app#app#app #view .line .lm>.k,html body #app#app#app#app #view .pv .pt>.k{font-size:calc(var(--ts-sen) * .9 / var(--tzr))!important}}
+
+/* v3.91.0 RYU 2026-12-05 (= SpeakWorld v1.85.0) 학습 설정 단순화: options on the right one step below the labels and not bold (chosen 600);
+   phone + iPad: Speed/Volume slider full width under its label (0.7 and 1.0 ran together); gear icon, no PHASAKAO PASS line, no bottom note */
+html body #intro#intro .pass .seg button{font-size:var(--im-sm)!important;font-weight:500!important}
+html body #intro#intro .pass .seg button:is(.on,[aria-pressed="true"]){font-weight:600!important}
+html body #intro#intro .pass output{font-size:var(--im-lab)!important}
+#intro:is(.P,.T) .pass .rate{display:grid;grid-template-columns:1fr auto;grid-template-areas:"lab out" "trk trk";column-gap:10px;row-gap:6px;align-items:end}
+#intro:is(.P,.T) .pass .rate .lab{grid-area:lab;flex:none;width:auto}
+#intro:is(.P,.T) .pass .rate .lab small{display:inline;margin-left:.45em}
+#intro:is(.P,.T) .pass .rate output{grid-area:out;min-width:0;padding-top:0;width:auto}
+#intro:is(.P,.T) .pass .rate .rtrack{grid-area:trk}
+#intro .passhead .ph.pgear{place-items:center;color:var(--blue)}
+#intro .passhead .ph.pgear svg{width:26px;height:26px}
+/* v3.91.0 RYU 2026-12-05 intro unify (= SpeakWorld v1.85.0 / JeyCampus v1.103.0): settings top = pale band (no navy, no pattern line),
+   every section starts with the left "| title" (install box gets one: ຕິດຕັ້ງ 설치 방법), the install box is a pale band, chosen option filled */
+#intro .passhead{background:var(--tint)!important;color:var(--mi)!important;box-shadow:inset 0 -1px 0 var(--ml)}
+#intro .passhead::before,#intro .passhead::after{display:none!important}
+#intro .passhead .ph{background:var(--ms)!important;border:1px solid var(--ml)}
+#intro .passhead .pid{color:var(--mm)!important;opacity:1}
+#intro .passhead .pn small{color:var(--mm);opacity:1}
+#intro .pass>.scarf{display:none}
+#intro :is(.sec,.vsec)>.sh h2{display:inline-flex;align-items:center;gap:10px;margin:0}
+#intro :is(.sec,.vsec)>.sh h2::before{content:"";width:4px;height:1em;border-radius:2px;background:var(--blue2);flex:none}
+#intro :is(.sec,.vsec)>.sh .n{display:none}
+#intro .sec.ihd{padding:0}
+#intro.P .sec.ihd{margin:var(--gsec) 16px 0}
+#intro.T .sec.ihd{margin:var(--gsec) 30px 0}
+#intro.D .sec.ihd{margin:var(--gsec) max(64px,calc((100% - 1320px) / 2)) 0}
+#intro .sec.ihd+.inst{margin-top:12px!important}
+#intro .inst{background:var(--tint);color:var(--mi)}
+#intro .inst>img.bg,#intro .inst::before,#intro .inst::after{display:none}
+#intro .inst p,#intro .inst h3{opacity:1!important;color:var(--mm)}
+#intro .inst h2,#intro .inst h3{color:var(--mi)}
+#intro .inst .detect{background:var(--ms);border-color:var(--ml);color:var(--mi)}
+#intro .inst .otabs button{border-color:var(--ml);color:var(--mm);background:var(--ms)}
+#intro .inst .otabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+#intro .inst .steps li::before{border-color:var(--blue);color:var(--blue)}
+#intro .inst .dl,#intro .inst .qrbox{border:1px solid var(--ml)}
+#intro .inst .addr{background:var(--ms);border-color:var(--ml);color:var(--mi)}
+#intro .inst .addr button{background:var(--ms)!important;color:var(--blue)!important;border:1px solid var(--ml)!important}
+#intro .inst kbd,#intro .inst .kb{color:inherit}
+html body #intro#intro .seg button:is(.on,[aria-pressed="true"]){background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important;box-shadow:none!important}
+#intro .inst{border:1px solid var(--ml)}
