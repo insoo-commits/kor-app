@@ -25,6 +25,8 @@ window.APPCFG = {
   menu: { follow: true },       /* core menu: the row scrolls to show the pressed button */
   prefs: { theme: "ໜ້າຈໍ 화면", themes: ["ອັດຕະໂນມັດ", "☀ ແຈ້ງ", "☾ ມືດ"], fz: "ຂະໜາດຕົວໜັງສື 글자 크기" },   /* core prefs: labels of the theme / text size buttons */
   ptr: { bg: "rgba(40,44,52,.88)", go: "rgba(26,115,232,.95)" },   /* core ptr: pull-to-refresh button colour, and once far enough */
+  pband: { name: "PhasaKAO", sub: "ພາສາເກົາຫຼີ · 한국어", right: '<span class="ppill"><i></i>ຟຣີ</span>',   /* core pband: phone main top = intro band (RYU 2026-12-07) */
+           home: function(){ if (window.PK && PK.intro) PK.intro(); } },
   stick: { title: function(){ var B = document.getElementById("bselBtn"), q = function(c){ return (B.querySelector(c) || {}).textContent || ""; };
             return B.querySelector(".ddk") ? (q(".ddn") + " " + q(".ddk") + (q(".ddo") ? " (" + q(".ddo") + ")" : "")).trim() : B.textContent.trim(); },
            watch: ["bselBtn"] },   /* core stick: the bar's lesson line = the lesson picker's text */
