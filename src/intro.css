@@ -720,3 +720,5 @@ html body #intro.P#intro.P .menus .mt{padding:9px 12px}
 #intro .iptip>i{flex:none;display:grid;width:1.15em;height:1.5em;place-items:center}
 #intro .iptip>i svg{width:1.15em;height:1.15em}
 #intro .iptip>span{word-break:keep-all;overflow-wrap:anywhere}
+/* v3.99.0 (RYU 2026-12-07): intro titles (big title's yellow line, card heads, section heads) in gothic Noto Sans Lao */
+html body #intro :is(h1,h2,h3,.losub,.passhead .pn){font-family:"Noto Sans Lao","Phetsarath OT","IBM Plex Sans KR",system-ui,sans-serif!important}
