@@ -61,9 +61,12 @@ const rep = () => String(S.rep || 2), rate = () => String(S.rate || 1), voice = 
 function isDark(){ const th = theme(); if (th === "dark") return true; if (th === "light") return false; return !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); }
 function devOf(){ const w = window.innerWidth; return w < 700 ? "phone" : w < 1100 ? "pad" : "pc"; }
 
+/* v3.104.0 (RYU 2026-12-07 "KAO 에도 한국 이미지 + 태극기", = SpeakWorld v1.105.x / Jey v1.123.0): Korea photo (경복궁) in a rounded
+   square + round Taegukgi at its bottom-right beside the title. Phone: right end; iPad/PC: left of the title. */
+function hIcon(){ return `<span class="hico" aria-hidden="true"><img src="img/country/ko.jpg" alt=""><i class="hflg"><img src="img/flag/ko.svg" alt=""></i></span>`; }
 function heroCopy(){ return `
-  <h1 class="ko">한국어 배우기</h1>
-  <p class="losub">${esc(x.losub)}</p>
+  <div class="hid"><div class="hidt"><h1 class="ko">한국어 배우기</h1>
+  <p class="losub">${esc(x.losub)}</p></div>${hIcon()}</div>
   <p class="lead">${esc(x.lead)}</p>
   <div class="stats"><div><b>${fmt(PK.nLessons)}</b><span>${x.st[0]}</span></div><div><b>${fmt(PK.nWords)}</b><span>${x.st[1]}</span></div><div><b>${fmt(PK.nSents)}</b><span>${x.st[2]}</span></div><div${learners() ? "" : " hidden"}><b data-learners>${learners()}</b><span>${x.st[3]}</span></div></div>`; }
 
