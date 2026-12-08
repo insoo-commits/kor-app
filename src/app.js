@@ -976,8 +976,8 @@ window.PK = {S, save, applyPrefs, setSayLo, speak: speakOne, quiet, ver: META.ve
 // 당겨서 새로고침 (RYU 2026-11-27): the shared part core/ptr.js
 /* v3.29 RYU 2026-11-29 (A안, as JeyCampus): on PC and pad the key list is one ⌨ button in the play row; it opens the key help (same as ?) */
 (function(){ const kb = document.getElementById("kbinfo"); if (!kb) return; kb.querySelectorAll(".kbbtn").forEach(x => x.remove());   // the saved last screen may already hold one
-  const b = document.createElement("button"); b.type = "button"; b.className = "kbbtn"; b.title = "ປຸ່ມລັດ 키보드 단축키 (?)"; b.setAttribute("aria-label", "ປຸ່ມລັດ 키보드 단축키"); b.textContent = "⌨";
-  b.addEventListener("click", () => document.dispatchEvent(new KeyboardEvent("keydown", {key: "?", bubbles: true}))); kb.appendChild(b); })();
+  const b = document.createElement("button"); b.type = "button"; b.className = "kbbtn"; b.title = "ປຸ່ມລັດ 키보드 단축키 (H)"; b.setAttribute("aria-label", "ປຸ່ມລັດ 키보드 단축키"); b.innerHTML = '<span class="kbi">⌨</span><span class="kc">H</span>';
+  b.addEventListener("click", () => document.dispatchEvent(new KeyboardEvent("keydown", {key: "h", bubbles: true}))); kb.appendChild(b); })();
 
 /* play row fit (RYU 2026-11-30, same as SpeakWorld v1.2.5): on PC/iPad, if the one row wraps, class "two" puts the play buttons on their own centred row (CSS) */
 (() => { const c = document.getElementById("controls"), r = document.getElementById("ctlrep"); if (!c || !r || !window.ResizeObserver) return;
