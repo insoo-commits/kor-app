@@ -154,7 +154,7 @@ function pad(){ return `
   <div class="tband"><div class="top">${brand()}<span class="nr">${free(false)}${cta()}</span></div></div>
   <div class="copy">${heroCopy()}</div></div>
  <div class="wrap">
-  <div class="duo">
+  <div class="duo"><img class="elep" src="img/ele/main.webp" alt="">
    <section class="ig hcard2"><div class="igh"><span class="igi">${BOOK}</span><div><h3>${esc(x.s2)} <span class="kosub">${KO.s2}</span></h3><p>${esc(x.s2n)}</p></div></div><div class="igb">${how3()}</div></section>
    ${pass(false)}
   </div>
@@ -193,6 +193,7 @@ function render(){
   box.innerHTML = '<div class="wrapin">' + (d === "phone" ? phone() : d === "pad" ? pad() : pc()) + "</div>";
   box.scrollTop = d === curDev ? y : 0; curDev = d;
   mirrorDl(); eqBtns(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(eqBtns);
+  if (window.elePlace) requestAnimationFrame(() => window.elePlace());   /* v3.112.0: the mascot back where it was dragged to (app.js) */
 }
 function open(){
   if (sbox) setsClose();
@@ -222,7 +223,7 @@ function close(){
   if (box){ box.remove(); box = null; } document.documentElement.classList.remove("introon");
 }
 let rT = 0;
-window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { if (box && devOf() !== curDev) render(); }, 150); });
+window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { if (box && devOf() !== curDev) render(); else if (window.elePlace) window.elePlace(); }, 150); });
 if (window.matchMedia) { const mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", () => { if (box && theme() === "auto") render(); }); }
 
 function setRep(v){ S.rep = String(v); PK.save(); const e = document.getElementById("repSel"); if (e){ e.value = S.rep; if (sbox) e.dispatchEvent(new Event("change", {bubbles: true})); } }
