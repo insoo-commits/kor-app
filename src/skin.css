@@ -362,3 +362,6 @@ html #app .wrep.on *,html #app .word.playing .wrep *,html #app .sec:has(.letters
 :root{--lao-h:"Noto Sans Lao","Phetsarath OT","Saysettha OT","IBM Plex Sans KR",system-ui,sans-serif}
 html body #app :is(h1,h2,h3,h4,h5,.bh-tt,.bh-tt .ddo,.top .eyebrow,.top .eyebrow .hdsub):not(.ko){font-family:var(--lao-h)!important}
 html body #app :is(h1,h2,h3,h4,h5) .ko{font-family:var(--ko)!important}
+
+/* RYU 2026-12-08: phone study-mode buttons show the 4-letter names 문장연습 · 단어카드 · 확인퀴즈 (like SpeakWorld) */
+@media (max-width:600px){html body #app#app#app#app#app#app .controls .seg button .sl{font-size:0!important}html body #app#app#app .controls .seg button .sl::after{font-size:14px;letter-spacing:-.2px}html body #app#app#app .controls .seg #m-learn .sl::after{content:"문장연습"}html body #app#app#app .controls .seg #m-cards .sl::after{content:"단어카드"}html body #app#app#app .controls .seg #m-quiz .sl::after{content:"확인퀴즈"}}
