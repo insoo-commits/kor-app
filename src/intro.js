@@ -114,7 +114,7 @@ function downloads(dev){ const ios = (dev === "phone" && os.phone === "ios") || 
   return `<div class="dls">
    <div class="dl"><span class="ic"><img src="icon-192.png" alt=""></span><span class="tx"><b>${esc(x.dla)}</b><small>${esc(x.dlad)}</small></span>${standalone ? '<span class="go ok" aria-label="설치됨">✓</span>' : `<button type="button" class="go y" data-act="${ios ? "how" : "install"}">${esc(x.inst)}</button>`}</div>
    ${hasAudio ? `<div class="dl"><span class="ic">${ICON.audio}</span><span class="tx"><b>${esc(x.dlv)}</b><small>${esc(x.dlvd)}</small><small class="dlmsg" data-dlmsg></small></span><button type="button" class="go" data-act="audio">${esc(x.save)}</button></div>` : ""}
-   <div class="dl"><span class="ic"><img class="pst" src="img/help/poster-lo.webp" alt=""></span><span class="tx"><b>${esc(x.dlp)}</b><small>${esc(x.dlpd)}</small></span><a class="go" href="img/help/poster-lo.webp" download="PhasaKAO-poster.webp">${esc(x.dl)}</a></div>
+   <div class="dl"><span class="ic"><img class="pst" src="img/help/poster-lo.webp?v=3109" alt=""></span><span class="tx"><b>${esc(x.dlp)}</b><small>${esc(x.dlpd)}</small></span><a class="go" href="img/help/poster-lo.webp?v=3109" download="PhasaKAO-poster.webp">${esc(x.dl)}</a></div>
   </div>`; }
 /* v3.92.0 RYU 2026-12-05 "설치 방법 글씨들이 산만하게 흩어진 느낌, 그룹핑" (= SpeakWorld v1.87.0): the install area = cards with the same pale
    top band + icon box as the language/settings cards: home screen (device, OS tabs, steps) · open on your phone (PC: QR + address) ·
