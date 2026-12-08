@@ -25,6 +25,7 @@ window.APPCFG = {
   menu: { follow: true },       /* core menu: the row scrolls to show the pressed button */
   prefs: { theme: "ໜ້າຈໍ 화면", themes: ["ອັດຕະໂນມັດ", "☀ ແຈ້ງ", "☾ ມືດ"], fz: "ຂະໜາດຕົວໜັງສື 글자 크기" },   /* core prefs: labels of the theme / text size buttons */
   ptr: { bg: "rgba(40,44,52,.88)", go: "rgba(26,115,232,.95)" },   /* core ptr: pull-to-refresh button colour, and once far enough */
+  phone: { labels: {set: "ຕັ້ງຄ່າ", lesson: "ບົດ", all: "ທັງໝົດ", sq: "ຊອກຫາ · 찾기", sqp: "ຊອກຫາຄຳ ແລະ ປະໂຫຍກທີ່ຮຽນແລ້ວ."} },   /* core phone v1.0: phone lesson dock / 찾기 (RYU 2026-12-08) */
   pband: { name: "PhasaKAO", sub: "ພາສາເກົາຫຼີ · 한국어", right: '<span class="ppill"><i></i>ຟຣີ</span>',   /* core pband: phone main top = intro band (RYU 2026-12-07) */
            home: function(){ if (window.PK && PK.intro) PK.intro(); } },
   stick: { title: function(){ var B = document.getElementById("bselBtn"), q = function(c){ return (B.querySelector(c) || {}).textContent || ""; };
