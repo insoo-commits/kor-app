@@ -748,3 +748,7 @@ html body #intro :is(h1,h2,h3,.losub,.passhead .pn){font-family:"Noto Sans Lao",
 #intro.D .hgrid>.passwrap>.elep{width:118px;bottom:-20px;z-index:2}
 #intro.T .duo{position:relative}
 #intro.T .duo>.elep{position:absolute;right:26px;bottom:calc(100% - 6px);width:100px;z-index:3;filter:drop-shadow(0 8px 14px rgba(0,0,0,.28))}
+/* v3.113.0 (RYU 2026-12-09 "가로 화면 제목 아래로", 시안 B): iPad landscape / PC hero — the left block (title, Lao line, lead, numbers, photos)
+   moves down 120px so it sits level with the middle of the 학습 설정 card on the right. Only the left block moves; the card, the elephant
+   and the rest of the page keep their places (relative offset, no layout change). Phone (P) and iPad portrait (T) unchanged. */
+#intro.D .hgrid>.copy>*{position:relative;top:120px}
