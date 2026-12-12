@@ -422,12 +422,13 @@ window.JC_SYNC = {open: () => open(""), sync, state: () => G, join, mine};
   (function w(n){ const l = document.getElementById("bselList"); if (!l){ if (n < 60) setTimeout(() => w(n + 1), 200); return; }
     new MutationObserver(() => requestAnimationFrame(fit)).observe(l, {attributes: true, attributeFilter: ["hidden"]}); addEventListener("resize", fit); })(0); })();
 
-/* = SW v1.151.4 (RYU 2026-12-11): the page ends 14 px under the privacy note, just above the dock, on every device
+/* KAO v3.115.1 (RYU "하단 여백"): KAO note = .foot.rec (Jey .foot.jcpriv).
+   = SW v1.151.4 (RYU 2026-12-11): the page ends 14 px under the privacy note, just above the dock, on every device
    (PC scrolled ~120 px past it with the fixed 130 px padding). padding-bottom = cur + (dock room + 14 − space under the note) / zoom ratio. */
 (function(){
   let tm = 0;
   function fit(){
-    const d = document.querySelector("#dock .dkbar"), n = [...document.querySelectorAll(".foot.jcpriv")].filter(e => e.offsetParent).pop();
+    const d = document.querySelector("#dock .dkbar"), n = [...document.querySelectorAll(".foot.rec")].filter(e => e.offsetParent).pop();
     if (!d || !n) return; const dr = d.getBoundingClientRect(); if (!dr.height || dr.top < innerHeight / 2) return;
     const b = document.body, br = b.getBoundingClientRect(), nr = n.getBoundingClientRect(), ratio = (nr.height / n.offsetHeight) || 1;
     const cur = parseFloat(getComputedStyle(b).paddingBottom) || 0, v = Math.max(0, cur + ((innerHeight - dr.top + 14) - (br.bottom - nr.bottom)) / ratio);
