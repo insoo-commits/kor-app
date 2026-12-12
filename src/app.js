@@ -65,6 +65,7 @@ let loLbl = document.getElementById("loLbl");   // taken at start: on a phone th
 const CLIPS = window.AUDIO_INDEX || {}, AP = makeAudioPack({db: "ko-audio"});   // clips come in one pack per lesson (v2.65)
 /* playback = core play (src/core/play.js, 2026-11-28); this app keeps the audio pack (AP) and flipCard */
 const PL = makePlay({$, h, ico, T, S, IDX, byCode, AP, lg: "lo", ordParts, loadArea, areaOf, drawAll, save, snapLater, flipCard, log: (...a) => ST.log(...a)});
+window.PK_PL = PL;   // v3.115.0: for the voice commands (src/vc.js, from JeyCampus)
 const {P, markMode, hasClip, speakOne, quiet, gap, mark, showPlayer, skipBy, say, sayItem, playSingle, playBundle, playWord, playDialogue, playSents, playCard, stopPlay, togglePause} = PL;
 /* pair box: data-say only for the moment playSingle reads it, so the pairs never join 묶음 재생 */
 const pairPlay = ev => { const el = ev.currentTarget; el.dataset.say = el.dataset.ps; playSingle(el); delete el.dataset.say; };
@@ -145,7 +146,9 @@ function drawSubs(){
   showIn($("subs").querySelector('[aria-selected="true"]'));
 }
 /* lesson order number in app order: ["7-01-", "02"] for [7-01-02] */
-const ordTag = code => { const [o, l] = ordParts(code); return ["[", h("span", {class: "ord-ab"}, o), l + "]"]; };   // phones show only [01] (RYU 2026-11-19, v2.04)
+const ordTag = code => { const [o, l] = ordParts(code); return ["[", h("span", {class: "ord-ab"}, o), l + "]"]; };
+/* v3.115.0 (= JeyCampus v1.136.0): 이전/다음 number = pill with a gradient border, 관련 묶음 number = outline pill; no [ ] */
+const ordPill = code => { const [o, l] = ordParts(code); return h("span", {class: "nbc"}, h("span", {class: "ord-ab"}, o), l); };   // phones show only [01] (RYU 2026-11-19, v2.04)
 function ordParts(code){
   const a = areaOf(code), sb = subOf(code), subsA = [...new Set(IDX.filter(r => areaOf(r[0]) === a).map(r => subOf(r[0])))];
   const rows = IDX.filter(r => subOf(r[0]) === sb), pad = n => String(n).padStart(2, "0");
@@ -210,7 +213,11 @@ function drawBand(b){
 }
 
 /* ---------- lesson view ---------- */
-const sec = (key, ...kids) => kids.flat().filter(Boolean).length ? h("section", {class: "sec"}, h("h3", null, T.sec[key],
+/* v3.115.0 (= JeyCampus v1.58.0/v1.143.0): section titles = Lao first, the Korean name small beside it (.kosm, also the card-head watermark) */
+const KOSEC0 = {m: "만드는 법", l: "글자", x: "표", w: "단어", f: "유용한 표현", c: "활용", e: "예문", tp: "팁", pr: "짝말", dl: "대화", sm: "정리", rel: "관련 묶음", qz: "확인 문제"};
+const KOSEC = Object.fromEntries(Object.keys(KOSEC0).map(k => [T.sec[k], KOSEC0[k]]));
+const kosm = t => KOSEC[t] ? h("span", {class: "ko kosm"}, KOSEC[t]) : null;
+const sec = (key, ...kids) => kids.flat().filter(Boolean).length ? h("section", {class: "sec"}, h("h3", null, T.sec[key], kosm(T.sec[key]),
   key === "l" ? h("button", {class: "wrep hrep", type: "button", onclick: ev => playWord(ev.currentTarget.closest(".sec").querySelector(".letters"))}, ico("rep"), T.repLetters)
   : key === "c" || key === "e" ? h("button", {class: "wrep hrep", type: "button", onclick: ev => playWord(ev.currentTarget.closest(".sec").querySelector(".rows,.exs"))}, ico("rep"), T.repGroup)
   : key === "dl" ? h("button", {class: "wrep hrep", type: "button", onclick: ev => playDialogue(ev.currentTarget.closest(".sec").querySelector(".dlg"))}, ico("rep"), T.repDlg)
@@ -220,7 +227,7 @@ const sec = (key, ...kids) => kids.flat().filter(Boolean).length ? h("section", 
 const ruleHead = b => (b.m || []).length ? h("div", {class: "line head wh rulehd"}, h("div", {class: "whb"}, h("div", {class: "k ko"}, b.t),
   b.m.map(m => [h("div", {class: "ehs"}, h("span", {class: "m"}, m[1] || m[0])), S.showKo && m[1] ? h("div", {class: "rko ko"}, m[0]) : null]))) : null;
 const ruleCard = (b, head, lines) => h("div", {class: "word wc rcard" + (head ? "" : " nohd")}, head, h("div", {class: "exs"}, lines));
-const secT = (key, title, ...kids) => { const s = sec(key, ...kids); if (s) s.querySelector("h3").firstChild.textContent = title; return s; };
+const secT = (key, title, ...kids) => { const s = sec(key, ...kids); if (s){ const h3 = s.querySelector("h3"); h3.firstChild.textContent = title; const k = h3.querySelector(".kosm"), n = kosm(title); if (k) k.replaceWith(n || ""); } return s; };
 const note = pair => [h("p", {class: "note-lo"}, pair[1] || pair[0]), S.showKo && pair[1] ? h("p", {class: "note-ko ko"}, pair[0]) : null];
 /* ※ key words of a sentence: [[word, Lao-script reading, Lao meaning], …] */
 const gloss = g => g && g.length ? h("div", {class: "gl"}, "※ ", g.flatMap((x, j) => [j ? " · " : null, h("span", {class: "ko"}, x[0]), " ", h("span", {class: "p"}, x[1]), " (", h("span", {class: "gm"}, x[2]), ")"])) : null;
@@ -240,8 +247,8 @@ const hNorm = x => String(x || "").toLowerCase().replace(/[\s·,;/()~.…!?]+/g,
 function pnRow(code){
   const i = byCode.get(code), next = IDX[i + 1], prev = i > 0 ? IDX[i - 1] : null;
   return h("div", {class: "pnrow"},
-    prev ? h("button", {class: "pn pv", type: "button", onclick: () => go(prev[0])}, h("span", {class: "nba", "aria-hidden": "true"}, "←"), h("b", null, "ບົດກ່ອນ ", h("span", {class: "ko"}, "이전 묶음")), h("small", {class: "ko"}, ...ordTag(prev[0]), " " + prev[1])) : h("span"),
-    next ? h("button", {class: "pn nx", type: "button", onclick: () => go(next[0])}, h("span", {class: "nba", "aria-hidden": "true"}, "→"), h("b", null, "ບົດຕໍ່ໄປ ", h("span", {class: "ko"}, "다음 묶음")), h("small", {class: "ko"}, ...ordTag(next[0]), " " + next[1])) : h("span"));
+    prev ? h("button", {class: "pn pv", type: "button", onclick: () => go(prev[0])}, h("span", {class: "nba", "aria-hidden": "true"}, "←"), h("b", null, "ບົດກ່ອນ ", h("span", {class: "ko"}, "이전 묶음")), h("small", {class: "ko"}, ordPill(prev[0]), h("span", {class: "nbt"}, prev[1]))) : h("span"),
+    next ? h("button", {class: "pn nx", type: "button", onclick: () => go(next[0])}, h("span", {class: "nba", "aria-hidden": "true"}, "→"), h("b", null, "ບົດຕໍ່ໄປ ", h("span", {class: "ko"}, "다음 묶음")), h("small", {class: "ko"}, ordPill(next[0]), h("span", {class: "nbt"}, next[1]))) : h("span"));
 }
 /* 듣기연습: the text is blurred until the learner has listened and taps 본문 보기 (RYU 2026-11-24) */
 const veilLbl = on => on ? ["ເບິ່ງບົດ ", h("span", {class: "ko"}, "본문 보기")] : ["ປິດບົດ ", h("span", {class: "ko"}, "본문 가리기")];
@@ -279,9 +286,9 @@ function renderLearn(b){
     /* related lessons, like lao-app (RYU 2026-11-18, v1.80): lessons that use this lesson's words; tap to go there */
     /* related lessons box and prev / next buttons, in the shape RYU showed (2026-11-19, v2.02) */
     (() => { const rel = (META.rel && META.rel[b.code] || []).filter(k => byCode.has(k)); if (!rel.length) return null;
-      return h("div", {class: "relbox"}, h("div", {class: "relhd"}, T.sec.rel, h("span", {class: "ko"}, " 관련 묶음")),
+      return h("div", {class: "relbox"}, h("div", {class: "relhd"}, T.sec.rel, h("span", {class: "ko kosm"}, "관련 묶음")),
         h("div", {class: "rellist"}, rel.map(k => { const r = IDX[byCode.get(k)];
-          return h("button", {class: "relrow", type: "button", onclick: () => go(k)}, h("span", {class: "rc ko"}, ...ordTag(k)), h("span", {class: "ko"}, r[1]), r[4] ? h("span", {class: "ddo"}, r[4]) : null); }))); })(),   // rows in one card (rellist, RYU 2026-12-07)
+          return h("button", {class: "relrow", type: "button", onclick: () => go(k)}, h("span", {class: "rc ko"}, ...ordPill(k).childNodes), h("span", {class: "ko"}, r[1]), r[4] ? h("span", {class: "ddo"}, r[4]) : null); }))); })(),   // rows in one card (rellist, RYU 2026-12-07)
     pnRow(b.code)
   ];
 }
@@ -306,7 +313,7 @@ const hintNodes = t => String(t).split(" · ").flatMap((p, i) => { const seg = /
         return [j ? h("span", {class: "pl"}, "+") : null, m ? h("span", {class: "hp"}, h("b", {}, m[1]), " " + m[2]) : h("span", {class: "hp"}, h("b", {}, x.trim()))]; }).filter(Boolean)
     : [p]; return i ? [h("span", {class: "hd"}, " · "), ...seg] : seg; });
 function wordBox(w){ const ex = w[3] || [], hn = hintLeft(w[4], w[2]);
-  const head = h("div", {class: "line head wh", "data-say": w[0], "data-lo": w[2], "data-head": "1"}, spk(),
+  const head = h("div", {class: "line head wh", "data-say": w[0], "data-lo": w[2], "data-head": "1", "data-w": String(w[0]).replace(/\(.*?\)|[①-⑩]/g, "").trim()}, spk(),
     h("div", {class: "whb"}, h("div", {class: "k ko"}, w[0]), h("div", {class: "ehs"}, w[1] ? h("span", {class: "p"}, w[1]) : null, h("span", {class: "m"}, w[2]), hn ? h("span", {class: "hint ko"}, ...hintNodes(hn)) : null)));
   head.append(h("button", {class: "wrep", type: "button", title: T.repWord, "aria-label": T.repWord, onclick: ev => { ev.stopPropagation(); playWord(ev.currentTarget.closest(".word")); }}, ico("rep"), h("span", {class: "wl"}, T.repWord)));   // label in .wl: phones show the icon only (core design §55 e, = SpeakWorld v1.69.0 12-A)
   const cards = ex.map((e, n) => { const c = cline(e[0], e[1], e[2], "ex", T.example + " " + (n + 1), e[3]), k = c.querySelector(".lm .k");

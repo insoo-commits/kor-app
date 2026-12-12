@@ -7,7 +7,7 @@ const fs = require("fs"), path = require("path");
 const root = __dirname, src = path.join(root, "src");
 const bundles = process.argv[2] || path.join(root, "data");
 const M = require(path.join(src, "meta.js"));
-const VER = "2026-12-12 v3.114.0";
+const VER = "2026-12-12 v3.115.0";
 const STATS_PUBLIC = /^\s*statsPublic: true,/m.test(fs.readFileSync(path.join(src, "app-config.js"), "utf8"));   // core stats (2026-11-28): the switch is in app-config.js
 const read = f => fs.readFileSync(path.join(src, f), "utf8");
 fs.mkdirSync(path.join(root, "data"), {recursive: true});
@@ -74,7 +74,7 @@ function tabCss(src){
 const coreCss = fs.readdirSync(path.join(src, "core")).filter(f => f.endsWith(".css") && f !== "look.css" && f !== "design.css").sort().map(f => read("core/" + f)).join("\n");   // shared CSS parts first, so the app's own CSS can still adjust them (core edge v1.0, 2026-11-28)
 const appCss = read("core/look.css") + "\n" + read("app.css");   // lesson-screen look: shared core look.css (PhasaKAO + JeyCampus), then this app's own app.css (2026-11-28)
 const LAUNCH = require(path.join(src, "launch.js"));
-const css = coreCss + "\n" + appCss + tabCss(appCss) + "\n" + read("tab.css") + "\n" + read("skin.css") + "\n" + read("playbar.css") + "\n" + read("intro.css") + "\n" + read("core/design.css") /* core design v1.0 last: SpeakWorld's 2026-11-30 screen design (RYU) */, body = read("body.html"), clip = read("clip.js"), js = read("app-config.js") + "\n" + fs.readdirSync(path.join(src, "core")).filter(f => f.endsWith(".js")).sort().map(f => read("core/" + f)).join("\n") + "\n" + clip + "\n" + read("audiopack.js") + "\n" + read("app.js") + "\n" + read("intro.js");
+const css = coreCss + "\n" + appCss + tabCss(appCss) + "\n" + read("tab.css") + "\n" + read("skin.css") + "\n" + read("playbar.css") + "\n" + read("intro.css") + "\n" + read("xlate.css") + "\n" + read("core/design.css") + "\n" + read("fam.css").replace(/§/g, "html body #app#app#app#app#app#app#app#app") + "\n" + read("side.css") + "\n" + read("sx.css") + "\n" + read("guide.css") /* v3.115.0: JeyCampus card family + light design (src/fam.css, from kor-app-en, RYU 2026-12-12) */ /* core design v1.0 last: SpeakWorld's 2026-11-30 screen design (RYU) */, body = read("body.html"), clip = read("clip.js"), js = read("app-config.js") + "\n" + fs.readdirSync(path.join(src, "core")).filter(f => f.endsWith(".js")).sort().map(f => read("core/" + f)).join("\n") + "\n" + clip + "\n" + read("audiopack.js") + "\n" + read("xlate.js") + "\n" + read("app.js").replace("})();\n})();\n", () => "})();\nconst LG = \"lo\";\n" + read("xglue.js") + "\n" + read("side-tx.js") + "\n" + read("side.js") + "\n" + read("guide-tx.js") + "\n" + read("guide.js") + "\n})();\n") + "\n" + read("intro.js") + "\n" + read("vc.js");   /* v3.115.0 voice commands (코!끼!리!야!) */   // v3.115.0: side panels / 기기 연결 (src/side.js, = JeyCampus) inside the app IIFE so they see S, IDX, P, go, showIn
 
 // audio: audio/list.json = every clip the app can use; audio/index.js = the clips that exist as mp3 in audio/
 const {cleanKo, cleanLo, clipKey} = new Function(clip + "; return {cleanKo, cleanLo, clipKey};")();
