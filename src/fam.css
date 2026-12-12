@@ -599,3 +599,9 @@ html.tab:not(.hasside) body #app#app#app#app#app#app#app#app#app#app #view p.int
 § #view .stg .strkseg button.on,§ #lhead #bsel .bsel>.ddn,§ #bsel .ddb>.ddn{background:var(--selg)!important;color:#fff!important;border-color:transparent!important}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) § :is(#view .stg .strkseg button.on,#lhead #bsel .bsel>.ddn,#bsel .ddb>.ddn){color:color-mix(in srgb,#1A3F86 8%,#E8EBF2)!important}}
 html[data-theme="dark"] § :is(#view .stg .strkseg button.on,#lhead #bsel .bsel>.ddn,#bsel .ddb>.ddn){color:color-mix(in srgb,#1A3F86 8%,#E8EBF2)!important}
+
+/* v3.119.0 (RYU 2026-12-13, SW v1.167.0 / Jey v1.156.0): playing block keeps its --now tint and gets the cards' "light from above":
+   white top edge + soft top light + faint shade at the bottom (inset only, nothing moves). Dark: thin light edge + darker bottom, no glow behind words. */
+html body #app#app#app#app#app#app#app#app#app#app#app#app #view :is(.word.wc .exs>.line.cl,.dlg.dc>.line.cl,.dlg.lis .line,.word.wc>.line.head,.pairs.pc .pv):is(.playing,.now){box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 20px 20px -17px rgba(255,255,255,.75),inset 0 -18px 20px -17px color-mix(in srgb,var(--accent) 24%,transparent)!important}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body #app#app#app#app#app#app#app#app#app#app#app#app #view :is(.word.wc .exs>.line.cl,.dlg.dc>.line.cl,.dlg.lis .line,.word.wc>.line.head,.pairs.pc .pv):is(.playing,.now){box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 20px 20px -17px rgba(255,255,255,.09),inset 0 -18px 20px -17px rgba(0,0,0,.34)!important}}
+html[data-theme="dark"] body #app#app#app#app#app#app#app#app#app#app#app#app #view :is(.word.wc .exs>.line.cl,.dlg.dc>.line.cl,.dlg.lis .line,.word.wc>.line.head,.pairs.pc .pv):is(.playing,.now){box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 20px 20px -17px rgba(255,255,255,.09),inset 0 -18px 20px -17px rgba(0,0,0,.34)!important}
