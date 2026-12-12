@@ -775,3 +775,17 @@ html body #intro#intro#intro#intro .mt{box-shadow:var(--lit),0 1px 2px rgba(16,2
 html body #intro#intro#intro#intro :is(.ytv,.gal img,.strip img){box-shadow:0 1px 2px rgba(16,24,40,.08),0 10px 22px -10px color-mix(in srgb,var(--lc,var(--accent)) 50%,rgba(0,0,0,.35))!important}
 /* v3.115.1 (RYU 2026-12-12 "인트로 빛"): the 공부 방법 step cards (.hstep) lit like the other intro cards */
 html body #intro#intro#intro#intro .hstep{box-shadow:var(--lit),0 1px 2px rgba(16,24,40,.06),0 8px 18px -12px color-mix(in srgb,var(--lc,var(--accent)) 40%,transparent)!important}
+
+/* v3.116.0 (RYU 2026-12-12 "KAO 버튼색과 반전색 맞지 않는 것 몇개 수정"): every chosen item in the intro settings card and the ⚙ sheet = the chosen
+   main tab (--selg + white; dark = pastel --selg + soft off-white). Was: intro segs flat navy (light) / sky blue with white text (dark),
+   switches flat, sliders = near-black track (light) / white track (dark) + a brighter blue knob. Now track = pale accent, knob = --selg. */
+html body :is(#intro,#lsets):is(#intro,#lsets) :is(.seg,.opts,.fz,.cnt) button.on,html body :is(#intro,#lsets):is(#intro,#lsets) .otabs button.on{background:var(--selg)!important;border-color:transparent!important;color:#fff!important;outline:0!important}
+html body :is(#intro,#lsets):is(#intro,#lsets) .sw.on{background:var(--selg)!important}
+html body :is(#intro,#lsets):is(#intro,#lsets) .rate input[type=range]::-webkit-slider-runnable-track{background:color-mix(in srgb,var(--selc,var(--accent)) 28%,transparent)!important;opacity:1!important}
+html body :is(#intro,#lsets):is(#intro,#lsets) .rate input[type=range]::-moz-range-track{background:color-mix(in srgb,var(--selc,var(--accent)) 28%,transparent)!important}
+html body :is(#intro,#lsets):is(#intro,#lsets) .rate input[type=range]::-webkit-slider-thumb{background:var(--selg)!important;border-color:#fff!important}
+html body :is(#intro,#lsets):is(#intro,#lsets) .rate input[type=range]::-moz-range-thumb{background:var(--selg)!important;border-color:#fff!important}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body :is(#intro,#lsets):is(#intro,#lsets) :is(:is(.seg,.opts,.fz,.cnt) button.on,.otabs button.on){color:color-mix(in srgb,#1A3F86 8%,#E8EBF2)!important}
+html:not([data-theme="light"]) body :is(#intro,#lsets):is(#intro,#lsets) .rate input[type=range]::-webkit-slider-thumb{border-color:#1b2433!important}}
+html[data-theme="dark"] body :is(#intro,#lsets):is(#intro,#lsets) :is(:is(.seg,.opts,.fz,.cnt) button.on,.otabs button.on){color:color-mix(in srgb,#1A3F86 8%,#E8EBF2)!important}
+html[data-theme="dark"] body :is(#intro,#lsets):is(#intro,#lsets) .rate input[type=range]::-webkit-slider-thumb{border-color:#1b2433!important}
