@@ -323,4 +323,7 @@ document.documentElement.classList.remove("introwait");   // v3.49.0: the intro 
    the lesson screen (the blurred top on iPad, scroll, sticky bar) carries over into the intro. The page opens on the intro (pk-intro "open", see above). */
 PK.intro = () => { if (box) return; try { sessionStorage.setItem("pk-intro", "open"); } catch (e) { open(); return; }
   try { window.scrollTo(0, 0); } catch (e) {} location.reload(); };   // at the top first: the browser would bring the reloaded page back to the lesson's scroll
+/* v3.115.0: for the voice commands (src/vc.js, as JeyCampus intro.js): 글자 크게/작게 and 문장 · 단어 · 퀴즈 · 찾기 from the intro */
+window.PK.fzStep = d => { const L = [0.9, 1, 1.15, 1.3]; let i = L.indexOf(fz()); if (i < 0) i = 1; const j = Math.max(0, Math.min(L.length - 1, i + d)); if (j !== i){ S.fz = L[j]; PK.save(); PK.applyPrefs(); if (box || sbox) render(); } return ["A−", "A", "A+", "A++"][j]; };
+window.PK.introClose = () => { if (box) close(); };
 })();

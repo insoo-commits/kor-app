@@ -365,3 +365,7 @@ html body #app :is(h1,h2,h3,h4,h5) .ko{font-family:var(--ko)!important}
 
 /* RYU 2026-12-08: phone study-mode buttons show the 4-letter names 문장연습 · 단어카드 · 확인퀴즈 (like SpeakWorld) */
 @media (max-width:600px){html body #app#app#app#app#app#app .controls .seg button .sl{font-size:0!important}html body #app#app#app .controls .seg button .sl::after{font-size:14px;letter-spacing:-.2px}html body #app#app#app .controls .seg #m-learn .sl::after{content:"문장연습"}html body #app#app#app .controls .seg #m-cards .sl::after{content:"단어카드"}html body #app#app#app .controls .seg #m-quiz .sl::after{content:"확인퀴즈"}}
+
+/* v3.115.0 (= JeyCampus v1.150.2, RYU 2026-12-12): dark screen title band = SpeakWorld's (light spot top-right, accent → 45% of it on black) */
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) #app .top{background:radial-gradient(120% 140% at 85% 10%,#1A3F86 0%,color-mix(in srgb,#1A3F86 45%,#000) 75%)}}
+html[data-theme="dark"] #app .top{background:radial-gradient(120% 140% at 85% 10%,#1A3F86 0%,color-mix(in srgb,#1A3F86 45%,#000) 75%)}
