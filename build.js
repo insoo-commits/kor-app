@@ -7,7 +7,7 @@ const fs = require("fs"), path = require("path");
 const root = __dirname, src = path.join(root, "src");
 const bundles = process.argv[2] || path.join(root, "data");
 const M = require(path.join(src, "meta.js"));
-const VER = "2026-12-14 v3.123.3";
+const VER = "2026-12-14 v3.123.4";
 const STATS_PUBLIC = /^\s*statsPublic: true,/m.test(fs.readFileSync(path.join(src, "app-config.js"), "utf8"));   // core stats (2026-11-28): the switch is in app-config.js
 const read = f => fs.readFileSync(path.join(src, f), "utf8");
 fs.mkdirSync(path.join(root, "data"), {recursive: true});
@@ -118,7 +118,7 @@ fs.writeFileSync(path.join(root, "index.html"), `<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">${fonts}
 <script>(function(){var n=navigator,t=n.maxTouchPoints>0||"ontouchstart" in window;if((/iPad/.test(n.userAgent)||(/Macintosh/.test(n.userAgent)&&t))||(t&&Math.min(screen.width,screen.height)>=700))document.documentElement.classList.add("tab")})()</script><script>/* v3.49.0 (RYU 2026-12-02, as JeyCampus v1.55.0): when the intro will open, the lesson screen stays hidden (the intro's deep blue) until the intro is drawn; intro.js takes it off */(function(){try{var s=sessionStorage.getItem("pk-intro");if(s==="open"||(location.hash.length<=1&&s!=="closed"))document.documentElement.classList.add("introwait")}catch(e){}})()</script>
 <style>body{margin:0}
-${css}</style></head>
+${css}</style><script>${fs.readFileSync(path.join(__dirname,"src","ipd.js"),"utf8").trim()}</script></head>
 <body>
 <script>/* home-screen start screen, src/launch.js */(function(){var INNER=${LAUNCH.inner.toString()};(${LAUNCH.run.toString()})()})()</script>
 ${body}
