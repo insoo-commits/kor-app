@@ -7,7 +7,7 @@ const fs = require("fs"), path = require("path");
 const root = __dirname, src = path.join(root, "src");
 const bundles = process.argv[2] || path.join(root, "data");
 const M = require(path.join(src, "meta.js"));
-const VER = "2026-12-13 v3.120.0";
+const VER = "2026-12-13 v3.121.0";
 const STATS_PUBLIC = /^\s*statsPublic: true,/m.test(fs.readFileSync(path.join(src, "app-config.js"), "utf8"));   // core stats (2026-11-28): the switch is in app-config.js
 const read = f => fs.readFileSync(path.join(src, f), "utf8");
 fs.mkdirSync(path.join(root, "data"), {recursive: true});
@@ -102,7 +102,8 @@ const have = fs.readdirSync(path.join(root, "audio")).filter(f => f.endsWith(".m
 const AP = require(path.join(root, "tools/audiopack.js")).writePacks(path.join(root, "audio"), lessons);
 fs.writeFileSync(path.join(root, "audio/index.js"), "window.AUDIO_INDEX=" + (have.length ? JSON.stringify(AP.index) : "null") + ";\nwindow.AUDIO_PACKS=" + JSON.stringify(AP.packs) + ";\n");
 console.log("audio packs", AP.packs.length, "clips", Object.keys(AP.index).length, "of", have.length);
-const fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Sans+Lao+Looped:wght@400;600&family=Noto+Sans+Lao:wght@500;600;700&display=swap">';
+const fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+Lao+Looped:wght@400;600&family=Noto+Sans+Lao:wght@500;600;700&display=swap">'
+  + '<link rel="stylesheet" href="fonts/pretendard/pretendard.css?v=1.3.9">'  /* v3.121.0 RYU 2026-12-13: Hangul + Latin body font = Pretendard (= SpeakWorld v1.169.0), kept in the app (fonts/pretendard) */;
 
 // standalone site
 fs.writeFileSync(path.join(root, "app.js"), meta + "\nwindow.KO_SW=true;\n" + js);
@@ -121,7 +122,7 @@ ${css}</style></head>
 <body>
 <script>/* home-screen start screen, src/launch.js */(function(){var INNER=${LAUNCH.inner.toString()};(${LAUNCH.run.toString()})()})()</script>
 ${body}
-<div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#1F5F8F;color:#fff;font:600 14px 'Noto Sans Lao Looped','IBM Plex Sans KR',system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap;max-width:calc(100vw - 32px);box-sizing:border-box"><div style="flex:none;width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span style="overflow:hidden;text-overflow:ellipsis">ກຳລັງໂຫຼດ… ກະລຸນາລໍຖ້າ <span style="font-family:'IBM Plex Sans KR',sans-serif">불러오는 중</span> <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}/* v3.48.1 (RYU 2026-12-02, = SpeakWorld v1.27.2): this bottom pill waits 1.2 s, so a normal start no longer blinks it */#boot{animation:bootin .25s ease-out 1.2s both}@keyframes bootin{from{opacity:0;visibility:hidden}}</style></div>
+<div id="boot" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#1F5F8F;color:#fff;font:600 14px 'Noto Sans Lao Looped','Pretendard',system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap;max-width:calc(100vw - 32px);box-sizing:border-box"><div style="flex:none;width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bootspin .9s linear infinite"></div><span style="overflow:hidden;text-overflow:ellipsis">ກຳລັງໂຫຼດ… ກະລຸນາລໍຖ້າ <span style="font-family:'Pretendard',sans-serif">불러오는 중</span> <span id="bootsec"></span></span><style>@keyframes bootspin{to{transform:rotate(360deg)}}/* v3.48.1 (RYU 2026-12-02, = SpeakWorld v1.27.2): this bottom pill waits 1.2 s, so a normal start no longer blinks it */#boot{animation:bootin .25s ease-out 1.2s both}@keyframes bootin{from{opacity:0;visibility:hidden}}</style></div>
 <script>/* v2.99 (RYU 2026-11-28, as PhasaLAO): settings and the last screen at once from this device, before app.js (600 KB) and the lesson data arrive.
    app.js keeps the copy ("kolearn-snap") and takes it away with the pill at its first full render. The two scripts load after this first paint. */
 (function(){var t=Date.now(),iv=setInterval(function(){var b=document.getElementById("bootsec");if(!b){clearInterval(iv);return}var s=Math.floor((Date.now()-t)/1000);if(s>=2)b.textContent="("+s+" ວິ · "+s+"초)"},500);
@@ -151,6 +152,8 @@ const mp3=b=>new Response(b,{headers:{"Content-Type":"audio/mpeg","Content-Lengt
 /* app files: network first so updates show right away; when offline, answer from the cache */
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin)return;
   if(u.pathname.includes("/audio/p/"))return;   /* lesson packs: the app keeps them in IndexedDB itself (v2.65) */
+  /* v3.121.0: Pretendard pieces never change for one ?v / file name: the saved copy at once, kept across app versions */
+  if(u.pathname.includes("/fonts/pretendard/")){e.respondWith(caches.open("ko-font").then(c=>c.match(e.request).then(m=>m||fetch(e.request).then(r=>{if(r.ok){const cl=r.clone();e.waitUntil(c.put(e.request,cl))}return r}))));return}
   if(u.pathname.includes("/audio/")&&u.pathname.endsWith(".mp3")){const k=u.pathname.split("/").pop().slice(0,-4);
     e.respondWith(aget(k).then(b=>b?mp3(b):fetch(e.request.url).then(r=>{if(r.ok){const cl=r.clone();e.waitUntil(cl.arrayBuffer().then(b=>aput(k,b)).catch(()=>{}))}return r})));return}
   /* v2.97 (RYU 2026-11-28: the app sometimes froze on "Loading…"): a slow network no longer holds the page; after 5 s the saved copy
