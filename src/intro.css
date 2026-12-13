@@ -1,7 +1,7 @@
 /* PhasaKAO intro page (v2.81, RYU 2026-11-27; design = approved mockup /mnt/project-files/kor-app/mockup/intro/, structure from JeyCampus v1.25).
    Generated from the mockup's styles, every selector under #intro. Layout class on #intro: P phone, T tablet, D desktop. */
 #intro{position:fixed;inset:0;z-index:900;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
-  --txt:"Noto Sans Lao Looped","Noto Sans Lao","Phetsarath OT","IBM Plex Sans KR",system-ui,sans-serif}
+  --txt:"Noto Sans Lao Looped","Noto Sans Lao","Phetsarath OT","Pretendard",system-ui,sans-serif}
 html.introon,html.introon body{overflow:hidden}
 /* v3.49.0 (RYU 2026-12-02): no flash of the lesson screen before the intro (html.introwait, set in index.html's head) */
 html.introwait #app{visibility:hidden}
@@ -330,15 +330,15 @@ html body #intro#intro:is(.D,.T) .pass .row>.seg:not(.txt){min-width:0}html body
 #intro.D .band>.gal{margin-top:0}
 #intro.D .band>.gal img{height:150px}
 /* v3.39.0 (RYU 2026-12-01, same as SpeakWorld v1.19.3 / JeyCampus v1.46.2): the wait screen on the way from the intro into the lessons (intro.js waitShow) */
-.jw{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#fff;font:500 15px 'Noto Sans Lao Looped','IBM Plex Sans KR',system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+.jw{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#fff;font:500 15px 'Noto Sans Lao Looped','Pretendard',system-ui,sans-serif;-webkit-font-smoothing:antialiased;
   background:radial-gradient(60% 45% at 50% 40%,color-mix(in srgb,var(--wc) 80%,transparent),transparent 72%),radial-gradient(55% 35% at 90% 100%,color-mix(in srgb,var(--wc) 55%,transparent),transparent 70%),radial-gradient(45% 30% at 0% 0%,color-mix(in srgb,var(--wc) 45%,transparent),transparent 70%),color-mix(in srgb,var(--wc) 45%,#000)}
 .jw:not(.dk){color:#22272B;background:radial-gradient(60% 45% at 50% 40%,color-mix(in srgb,var(--wc) 16%,#fff),transparent 72%),radial-gradient(55% 35% at 90% 100%,color-mix(in srgb,var(--wc) 14%,transparent),transparent 70%),radial-gradient(45% 30% at 0% 0%,color-mix(in srgb,var(--wc) 10%,transparent),transparent 70%),color-mix(in srgb,var(--wc) 8%,#F4F5F3)}
-.jw-mark{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-8deg);font:700 min(70vw,520px)/1 'IBM Plex Sans KR',sans-serif;color:#fff;opacity:.06;pointer-events:none}
+.jw-mark{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-8deg);font:700 min(70vw,520px)/1 'Pretendard',sans-serif;color:#fff;opacity:.06;pointer-events:none}
 .jw:not(.dk) .jw-mark{color:var(--wc);opacity:.07}
 .jw-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:0 24px;margin-top:-7vh}
 .jw-hi{display:flex;flex-direction:column;align-items:center;gap:14px}
 .jw-hi img{width:80px;height:auto;animation:jwbob 1.8s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(0,0,0,.22))}
-.jw-bub{position:relative;padding:10px 20px;border-radius:20px;background:#fff;color:color-mix(in srgb,var(--wc) 55%,#000);font:700 27px/1.3 'IBM Plex Sans KR',sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.2);animation:jwpop .45s cubic-bezier(.3,1.6,.5,1) .1s both}
+.jw-bub{position:relative;padding:10px 20px;border-radius:20px;background:#fff;color:color-mix(in srgb,var(--wc) 55%,#000);font:700 27px/1.3 'Pretendard',sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.2);animation:jwpop .45s cubic-bezier(.3,1.6,.5,1) .1s both}
 .jw-bub::after{content:"";position:absolute;left:50%;bottom:-9px;width:18px;height:18px;margin-left:-9px;background:inherit;transform:rotate(45deg);border-radius:0 0 4px 0}
 .jw:not(.dk) .jw-bub{background:var(--wc);color:#fff;box-shadow:0 10px 24px color-mix(in srgb,var(--wc) 30%,transparent)}
 .jw-nm{font-size:15px;opacity:.85}.jw-nm b{font-size:17px;font-weight:700}
@@ -351,7 +351,7 @@ html body #intro#intro:is(.D,.T) .pass .row>.seg:not(.txt){min-width:0}html body
 .jw:not(.dk) .jw-tip{background:rgba(255,255,255,.75);box-shadow:0 2px 12px rgba(0,0,0,.05)}
 .jw-tip b{font-size:12px;font-weight:700;opacity:.7;margin-bottom:2px}
 .jw:not(.dk) .jw-tip b{color:var(--wc);opacity:1}
-.jw-ko{font:700 18px/1.35 'IBM Plex Sans KR',sans-serif}.jw-rm{font-size:13px;opacity:.7}.jw-en{font-size:14px}
+.jw-ko{font:700 18px/1.35 'Pretendard',sans-serif}.jw-rm{font-size:13px;opacity:.7}.jw-en{font-size:14px}
 @keyframes jwbob{50%{transform:translateY(-6px)}}@keyframes jwpop{from{opacity:0;transform:scale(.6) translateY(8px)}}@keyframes jwup{from{opacity:0;transform:translate(-50%,10px)}}
 @keyframes jwbar{0%{transform:translateX(-110%)}100%{transform:translateX(290%)}}
 @media (prefers-reduced-motion:reduce){.jw *{animation:none!important}}
@@ -525,7 +525,7 @@ html body #intro#intro:is(.D,.T) .pass .row>.seg:not(.txt){min-width:0}html body
 /* phone: the install-box buttons one step lower, so the card text beside them keeps its width */
 #intro.P .dl .go,#intro.P .addr button{font-size:var(--s-sm)}
 /* intro cards = SpeakWorld (RYU 2026-12-04: "언어 카드와 학습 설정 카드 글자가 SpeakWorld처럼 비슷해야"): the language card and the setup card
-   use SpeakWorld's sizes per role (rendered px; PC D has html zoom 1.1, so its CSS px are ÷1.1). Numbers in IBM Plex Sans KR with
+   use SpeakWorld's sizes per role (rendered px; PC D has html zoom 1.1, so its CSS px are ÷1.1). Numbers in Pretendard with
    tabular figures, not bold (500–600); the Korean in a row is 400. iPad uses the PC values for both cards. */
 #intro{--im-h2:calc(24px / 1.1 * var(--fz,1));--im-sub:calc(17px / 1.1 * var(--fz,1));--im-nm:calc(18.5px / 1.1 * var(--fz,1));--im-sm:calc(17px / 1.1 * var(--fz,1));--im-cap:calc(15px / 1.1 * var(--fz,1));--im-pn:calc(20.5px / 1.1 * var(--fz,1));--im-lab:calc(18.5px / 1.1 * var(--fz,1));--im-out:calc(20.5px / 1.1 * var(--fz,1))}
 #intro.T{--im-h2:calc(24px * var(--fz,1));--im-sub:calc(17px * var(--fz,1));--im-nm:calc(18.5px * var(--fz,1));--im-sm:calc(17px * var(--fz,1));--im-cap:calc(15px * var(--fz,1));--im-pn:calc(20.5px * var(--fz,1));--im-lab:calc(18.5px * var(--fz,1));--im-out:calc(20.5px * var(--fz,1))}
@@ -536,7 +536,7 @@ html body #intro#intro :is(.lcard,.sec:has(.langs)) .sh p{font-size:var(--im-sub
 html body #intro#intro .lopt .nm{font-size:var(--im-nm)!important;font-weight:600!important;line-height:1.3!important}
 html body #intro#intro .lopt .nm small{font-size:var(--im-sm)!important;font-weight:400!important}
 html body #intro#intro :is(.lopt .code,.lcnt,.soon,.lchip,.lchip b,.pass .pt,.pass .pid,.pass .ticks span){font-size:var(--im-cap)!important}
-html body #intro#intro :is(.lopt .code,.lcnt,.lchip,.lchip b,.pass .pid,.pass .ticks span,.pass .seg button,.pass output){font-family:"IBM Plex Sans KR",var(--ko,sans-serif)!important;font-variant-numeric:tabular-nums!important;letter-spacing:0!important}
+html body #intro#intro :is(.lopt .code,.lcnt,.lchip,.lchip b,.pass .pid,.pass .ticks span,.pass .seg button,.pass output){font-family:"Pretendard",var(--ko,sans-serif)!important;font-variant-numeric:tabular-nums!important;letter-spacing:0!important}
 html body #intro#intro :is(.lopt .code,.pass .seg button){font-weight:600!important}
 html body #intro#intro :is(.lcnt,.lchip,.lchip b){font-weight:500!important}
 html body #intro#intro :is(.pass .pid,.pass .ticks span){font-weight:400!important}
@@ -721,7 +721,7 @@ html body #intro.P#intro.P .menus .mt{padding:9px 12px}
 #intro .iptip>i svg{width:1.15em;height:1.15em}
 #intro .iptip>span{word-break:normal;overflow-wrap:anywhere}
 /* v3.99.0 (RYU 2026-12-07): intro titles (big title's yellow line, card heads, section heads) in gothic Noto Sans Lao */
-html body #intro :is(h1,h2,h3,.losub,.passhead .pn){font-family:"Noto Sans Lao","Phetsarath OT","IBM Plex Sans KR",system-ui,sans-serif!important}
+html body #intro :is(h1,h2,h3,.losub,.passhead .pn){font-family:"Noto Sans Lao","Phetsarath OT","Pretendard",system-ui,sans-serif!important}
 
 /* v3.104.0 (RYU 2026-12-07, = SpeakWorld v1.105.0/1, Jey v1.123.0): Korea photo icon + round Taegukgi beside the title (intro.js hIcon).
    Phone: at the right end; iPad (portrait + landscape) and PC: at the left. Title + yellow line centred on the icon. */

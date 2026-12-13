@@ -6,9 +6,9 @@
   --k4:#B0531C; --k4-soft:#F9E9DF; --k5:#966511; --k5-soft:#F6EEDC; --k6:#6A4C9C; --k6-soft:#EEE8F6;
   --k7:#1D7377; --k7-soft:#DFF1F1; --k8:#4A5FA8; --k8-soft:#E6EAF7; --k9:#7A5B3A; --k9-soft:#F1E9E0;
   --accent:var(--k1); --accent-soft:var(--k1-soft); --good:#1E7F4F; --good-soft:#E1F3E9; --bad:#B33A3A; --bad-soft:#FBE8E8;
-  --display:"Space Grotesk","IBM Plex Sans KR",system-ui,sans-serif;
-  --ko:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
-  --lao:"Noto Sans Lao Looped","Noto Sans Lao","Phetsarath OT","Saysettha OT","Lao UI","IBM Plex Sans KR",system-ui,sans-serif;
+  --display:"Space Grotesk","Pretendard",system-ui,sans-serif;
+  --ko:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --lao:"Noto Sans Lao Looped","Noto Sans Lao","Phetsarath OT","Saysettha OT","Lao UI","Pretendard",system-ui,sans-serif;
 }
 .hidepr .p,.hidelo .line .m{filter:blur(5px);cursor:pointer;user-select:none}
 .hidepr .p.show,.hidelo .line .m.show{filter:none}
