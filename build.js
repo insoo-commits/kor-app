@@ -7,7 +7,7 @@ const fs = require("fs"), path = require("path");
 const root = __dirname, src = path.join(root, "src");
 const bundles = process.argv[2] || path.join(root, "data");
 const M = require(path.join(src, "meta.js"));
-const VER = "2026-12-17 v3.126.0";
+const VER = "2026-12-17 v3.127.0";
 const STATS_PUBLIC = /^\s*statsPublic: true,/m.test(fs.readFileSync(path.join(src, "app-config.js"), "utf8"));   // core stats (2026-11-28): the switch is in app-config.js
 const read = f => fs.readFileSync(path.join(src, f), "utf8");
 fs.mkdirSync(path.join(root, "data"), {recursive: true});
@@ -178,3 +178,8 @@ ${body}
 ${js}</script>
 `);
 console.log("bundles", idx.length, "site and preview written");
+/* v3.127.0 (RYU 2026-12-17 "PhasaKAO 이용자가 많지 않으니 Jey로 이동"): the app is no longer served. The site (GitHub Pages root and Cloudflare cf/)
+   is the move page move/index.html (notice, 3 s, then JeyCampus in Lao with this device's progress) and the clean-up worker move/sw.js.
+   src/core stays the MASTER of the parts shared with JeyCampus (tools/core-copy.js), so the sources here are kept. */
+for (const f of ["index.html", "sw.js"]) fs.copyFileSync(path.join(root, "move", f), path.join(root, f));
+console.log("PhasaKAO retired: index.html + sw.js = move page");
