@@ -760,7 +760,7 @@ async function route(){
   (S.lastA = S.lastA || {})[areaOf(S.code)] = S.code; (S.lastS = S.lastS || {})[subOf(S.code)] = S.code;
   if (P.nav) P.nav = false; else stopPlay();
   quiz = null; save(); drawAll(); drawMine(); keepPlay();
-  ST.lesson(S.code, c => { track(c); save(); drawMine(); drawSubs(); });   // 10 s on screen: statistics + 내 학습 record (core stats v1.1, RYU 2026-11-28)
+  ST.lesson(S.code, c => { track(c); save(); drawMine(); drawSubs(); });   // 1 minute on screen (v3.126.0; 10 s before): statistics + 내 학습 record (core stats v1.1, RYU 2026-11-28)
   { const c = S.code, i = IDX.findIndex(x => x[0] === c); AP.warm(c).then(() => { const n = IDX[i + 1]; if (n && S.code === c) AP.warm(n[0]); }); }   // this lesson's sound, then the next one's (for 연속 재생)
   const a = areaOf(S.code);
   if (!cache.has(a)){

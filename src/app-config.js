@@ -6,13 +6,14 @@ window.APPCFG = {
   snap: { key: "kolearn-snap" },     /* core snap: the last screen; build.js reads the same key in index.html */
   stats: {                      /* core stats: usage statistics, the 학습 통계 page and the survey */
     url: "https://script.google.com/macros/s/AKfycbzWGHS_COZ7w2fJ02L6mzJ_jfhOekECXCmB5E03Fja3ozVJ2tq3NLEfv_dWorpfcXWO/exec",   // RYU 2026-11-26: own sheet (a copy of the KoJey sheet)
+    dwell: 60,                  /* v3.126.0 (RYU 2026-12-17 "KAO 도 같이"): a lesson counts after 1 minute on screen (core stats v1.6; was 10 s) */
     key: "kolearn-lo",          /* storage: kolearn-lo-stats, -id, -statspage, -survey, -svq (unchanged) */
     AC: {K1: "var(--k1)", K2: "var(--k2)", K3: "var(--k3)", K4: "var(--k4)", K5: "var(--k5)", K6: "var(--k6)", K7: "var(--k7)", K8: "var(--k8)", K9: "var(--k9)", LS: "var(--k7)", TP: "var(--k3)", KR: "var(--k5)", JB: "var(--k4)", HP: "var(--muted)"},
     t: { scale: "ແກນຂວາ, ສູງສຸດ", learners: "ຜູ້ຮຽນ", tDevices: "ຜູ້ຮຽນ", tDevicesSub: "ອຸປະກອນ", tBack: "ກັບມາອີກ", tBackSub: "2 ມື້ຂຶ້ນໄປ",
       tLessons: "ບົດທີ່ເປີດ", tPer: "ບົດຕໍ່ຜູ້ຮຽນ", tQuiz: "ແບບທົດສອບທີ່ເຮັດແລ້ວ", tQuizAvg: "ຄະແນນສະເລ່ຍ", tTopik: "ຊຸດ TOPIK", tPlays: "ການຫຼິ້ນສຽງ",
       tSpeak: "ຝຶກເວົ້າ", avg: "ສະເລ່ຍ", daily: "ທຸກມື້", monthly: "ທຸກເດືອນ", cLearners: "ຜູ້ຮຽນ", cLessons: "ບົດທີ່ເປີດ", top: "ບົດທີ່ເປີດຫຼາຍທີ່ສຸດ",
       areas: "ຕາມໝວດ", devices: "ອຸປະກອນ", os: "ລະບົບປະຕິບັດການ", survey: "ຄວາມພໍໃຈ", sAnswers: "ຄຳຕອບ", sAvg: "ດາວສະເລ່ຍ", sRec: "ຈະແນະນຳ",
-      quizHist: "ຄະແນນແບບທົດສອບ", hours: "ເວລາຮຽນ (ເວລາເກົາຫຼີ)", updated: "ອັບເດດ", since: "ນັບຕັ້ງແຕ່", dwell: "ຕັ້ງແຕ່ 28-11-2026 ນັບສະເພາະບົດທີ່ເປີດເບິ່ງເກີນ 10 ວິນາທີ (ໜ້ອຍກວ່າແຕ່ກ່ອນ).", totals: "ສະເພາະຍອດລວມ: ບໍ່ມີຊື່ ແລະ ບໍ່ມີຜົນຂອງຄົນໃດຄົນໜຶ່ງ.",
+      quizHist: "ຄະແນນແບບທົດສອບ", hours: "ເວລາຮຽນ (ເວລາເກົາຫຼີ)", updated: "ອັບເດດ", since: "ນັບຕັ້ງແຕ່", dwell: "ນັບສະເພາະບົດທີ່ເປີດເບິ່ງເກີນ 1 ນາທີ (ບັນທຶກກ່ອນ 17-12-2026 ນັບຄືນໃໝ່ຕາມເວລາຮອດບັນທຶກຕໍ່ໄປ).", totals: "ສະເພາະຍອດລວມ: ບໍ່ມີຊື່ ແລະ ບໍ່ມີຜົນຂອງຄົນໃດຄົນໜຶ່ງ.",
       loading: "ກຳລັງໂຫຼດສະຖິຕິ…", loadFail: "ໂຫຼດສະຖິຕິບໍ່ໄດ້. ກະລຸນາລອງໃໝ່ເມື່ອມີອິນເຕີເນັດ.",
       thanks: "ຂອບໃຈສຳລັບຄຳຕອບ!", stars: "ດາວ", nStars: "ດາວ", yes: "ແມ່ນ", maybe: "ບໍ່ແນ່ໃຈ", no: "ບໍ່", wish: "ຢາກໃຫ້ແອັບດີຂຶ້ນແນວໃດ? (ບໍ່ບັງຄັບ)",
       qMenu: "ໝວດໃດຊ່ວຍໄດ້ຫຼາຍທີ່ສຸດ?", qRec: "ຈະແນະນຳແອັບນີ້ໃຫ້ໝູ່ບໍ່?", send: "ສົ່ງ", later: "ພາຍຫຼັງ", how: "ແອັບນີ້ເປັນແນວໃດ?", howKo: "이 앱 어때요?" }
