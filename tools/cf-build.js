@@ -1,23 +1,12 @@
-/* Cloudflare Pages build (phasakao.pages.dev (was kor4lao.pages.dev)): copies the site into cf/ without the single mp3 clips, which the app no longer
-   loads (it plays from the lesson packs in audio/p/). Keeps the site far under the free plan's 20,000 files (RYU 2026-11-25).
-   Cloudflare settings: Build command  node tools/cf-build.js   ·  Build output directory  cf
-   The mp3 files stay in the repository: tools/tts_gen.py makes them there and build.js joins them into packs. */
+/* Cloudflare Pages build for phasakao.pages.dev, RYU 2026-12-17 (v3.127.0): PhasaKAO is retired; the site is only the move page to JeyCampus
+   (move/index.html) and the clean-up service worker (move/sw.js), plus manifest and icons for installed home-screen apps.
+   Cloudflare settings stay as they were:  Build command  node tools/cf-build.js   ·  Build output directory  cf
+   (Before v3.127.0 this copied the whole app without single mp3 clips; see git history.) */
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, ".."), out = path.join(root, "cf");
-const skip = new Set([".git", ".github", "cf", "tools", "preview", "src", "node_modules"]);
-fs.rmSync(out, {recursive: true, force: true});
-let n = 0;
-(function copy(rel){
-  for (const e of fs.readdirSync(path.join(root, rel), {withFileTypes: true})){
-    const r = path.join(rel, e.name);
-    if (!rel && skip.has(e.name)) continue;
-    if (e.isDirectory()){ copy(r); continue; }
-    if (rel === "audio" && (e.name.endsWith(".mp3") || e.name.endsWith(".json"))) continue;
-    if (!rel && /\.(md|py)$/.test(e.name)) continue;
-    fs.mkdirSync(path.join(out, rel), {recursive: true}); fs.copyFileSync(path.join(root, r), path.join(out, r)); n++;
-  }
-})("");
-/* packs carry their hash in the link (?h=), so they can be kept long; app files are checked every time */
-fs.writeFileSync(path.join(out, "_headers"), "/audio/p/*\n  Cache-Control: public, max-age=31536000, immutable\n/sw.js\n  Cache-Control: no-cache\n");
-console.log("cf/: " + (n + 1) + " files");
-if (n + 1 > 20000) throw new Error("over the Cloudflare free plan limit of 20,000 files");
+fs.rmSync(out, {recursive: true, force: true}); fs.mkdirSync(out);
+const files = [["move/index.html", "index.html"], ["move/sw.js", "sw.js"], ["manifest.webmanifest"], ["icon.svg"], ["icon-180.png"], ["icon-192.png"], ["icon-512.png"]];
+for (const [f, to] of files) fs.copyFileSync(path.join(root, f), path.join(out, to || f));
+fs.writeFileSync(path.join(out, "_headers"), "/sw.js\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n");
+/* no 404.html: Cloudflare Pages serves index.html (the move page) for any other old address */
+console.log("cf/:", files.length + 1, "files");

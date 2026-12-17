@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="lo"><head><meta charset="utf-8">
+<title>PhasaKAO → JeyCampus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F5F8F">
+<link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<script>/* PhasaKAO는 JeyCampus로 옮겼어요 (RYU 2026-12-17 "KAO로 접속하는 사람들에게 메시지를 주고 자동으로 Jey로 넘기도록").
+   이 주소(phasakao.pages.dev, GitHub Pages)로 오면 안내를 3초 보여 준 뒤 JeyCampus 라오스어판으로 넘어가요.
+   이 기기의 학습 기록(kolearn-v1, 공부 시간 kolearn-time, 통계 kolearn-lo-stats)을 #kao= 로 함께 넘기면 JeyCampus index.html이
+   라오스어를 고르고 비어 있는 값만 채워요(build.js v1.173.0). 묶음 주소(#K2-A-01)는 Jey의 같은 묶음으로 열려요.
+   KAO에만 있던 직장생활(K3), EPS-TOPIK(TP-J), 노래·말놀이(LS-A)는 Jey에 없어서(RYU: 버림) 묶음 없이 첫 화면으로 가요. */
+(function(){var N="https://jeycampus.pages.dev/",d={},s="",i,k,ls,KEEP=["kolearn-v1","kolearn-time","kolearn-lo-stats"];
+ try{ls=localStorage;for(i=0;i<KEEP.length;i++){k=ls.getItem(KEEP[i]);if(k!=null)d[KEEP[i]]=k}s=JSON.stringify(d)}catch(e){}
+ var b=/^#([A-Z0-9]+-[A-Z]-\d+)/.exec(location.hash),c=b&&!/^(K3|TP-J|LS-A)/.test(b[1])?b[1]:"";
+ var u=N+"#kao="+(s&&s!=="{}"?encodeURIComponent(s):"")+(c?"&c="+c:"");
+ window.__to=u;var h=location.hostname;if(h==="localhost"||h==="127.0.0.1"||/[?&]stay\b/.test(location.search))return;setTimeout(function(){location.replace(u)},3000)})()</script>
+<style>html,body{margin:0;height:100%;background:#1F5F8F;color:#fff;font:16px/1.6 system-ui,-apple-system,"Noto Sans Lao","Phetsarath OT","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+img{width:88px;height:88px;border-radius:20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 6px}p{margin:0 0 6px;opacity:.9}.ko{font-size:14px;opacity:.75;margin-bottom:22px}
+a{display:inline-block;padding:12px 24px;border-radius:999px;background:#F2B200;color:#1a1a1a;font-weight:700;text-decoration:none}</style>
+</head><body><main>
+<img src="icon-192.png" alt="">
+<h1>PhasaKAO ຍ້າຍໄປ JeyCampus ແລ້ວ</h1>
+<p>ຮຽນພາສາເກົາຫຼີຕໍ່ໄດ້ທີ່ JeyCampus (ຄຳອະທິບາຍພາສາລາວ).<br>ຈະພາໄປອັດຕະໂນມັດໃນບໍ່ດົນ.</p>
+<p class="ko">PhasaKAO는 JeyCampus로 옮겼어요. 잠시 뒤 자동으로 넘어가요.</p>
+<a id="go" href="https://jeycampus.pages.dev/#kao=">ໄປ JeyCampus</a>
+</main><script>if(window.__to)document.getElementById("go").href=window.__to</script></body></html>
